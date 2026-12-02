@@ -12,6 +12,7 @@ import { TestRunner } from "@/components/code/TestRunner";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { useProgress } from "@/components/progress/ProgressProvider";
 import { QuizRunner } from "@/components/quiz/QuizRunner";
+import { AskMrBChat } from "@/components/teacher/AskMrBChat";
 import { ClassroomStage } from "@/components/teacher/ClassroomStage";
 import type { MrBState } from "@/components/teacher/MrB";
 import type { QuizAnswersMap, QuizEvaluation } from "@/lib/quiz";
@@ -62,10 +63,20 @@ export function LessonInteractive({ lesson }: LessonInteractiveProps) {
     <>
       {/* 1. Stage: animation + Mister B (MR.B) + speech bubble + controls */}
       <ClassroomStage
+        moduleId={lesson.module}
+        lessonId={lesson.id}
         title={lesson.title}
         sceneId={lesson.scene}
         steps={lesson.steps}
         teacherMoodOverride={teacherMood}
+      />
+
+      {/* Live Ask Mister B tutor */}
+      <AskMrBChat
+        moduleId={lesson.module}
+        lessonId={lesson.id}
+        lessonTitle={lesson.title}
+        onMoodChange={(mood) => setTeacherMood(mood === "idle" ? null : mood)}
       />
 
       {/* 2. Easy definition */}

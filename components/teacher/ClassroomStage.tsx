@@ -1,7 +1,9 @@
 "use client";
 
+import { Loader2, Sparkles } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { SceneRenderer } from "@/components/scenes/SceneRenderer";
+import type { ExplainMode } from "@/lib/mrbPrompt";
 import type { TeachingStep } from "@/lib/schema";
 import {
   createTTSProvider,
@@ -13,21 +15,21 @@ import { SpeechBubble } from "./SpeechBubble";
 import { TeachControls, type PlayState } from "./TeachControls";
 
 interface ClassroomStageProps {
+  moduleId: string;
+  lessonId: string;
   title: string;
   sceneId: string;
   steps: TeachingStep[];
   teacherMoodOverride?: MrBState | null;
-  stepOverrideText?: string | null;
-  onClearStepOverride?: () => void;
 }
 
 export function ClassroomStage({
+  moduleId,
+  lessonId,
   title,
   sceneId,
   steps,
   teacherMoodOverride = null,
-  stepOverrideText = null,
-  onClearStepOverride,
 }: ClassroomStageProps) {
   const [stepIndex, setStepIndex] = useState(0);
   const [playState, setPlayState] = useState<PlayState>("idle");
@@ -35,6 +37,8 @@ export function ClassroomStage({
   const [captionsVisible, setCaptionsVisible] = useState(true);
   const [mouthOpen, setMouthOpen] = useState(false);
   const [ttsModeLabel, setTtsModeLabel] = useState("Voice ready");
+  const [explainText, setExplainText] = useState<string | null>(null);
+  const [explainingMode, setExplainingMode] = useState<ExplainMode | null>(null);
 
   const providerRef = useRef<TTSProvider | null>(null);
   const lipIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -156,7 +160,7 @@ export function ClassroomStage({
       provider.resume();
       return;
     }
-    onClearStepOverride?.();
+    setExplainText(null);
     const startIdx = playState === "completed" ? 0 : stepIndex;
     playStep(startIdx, true);
   };
@@ -168,12 +172,12 @@ export function ClassroomStage({
   };
 
   const handleReplayStep = () => {
-    onClearStepOverride?.();
+    setExplainText(null);
     playStep(stepIndex, false);
   };
 
   const handlePrevStep = () => {
-    onClearStepOverride?.();
+    setExplainText(null);
     const prevIdx = Math.max(0, stepIndex - 1);
     const shouldKeepPlaying = playState === "playing";
     getProvider().cancel();
@@ -187,7 +191,7 @@ export function ClassroomStage({
   };
 
   const handleNextStep = () => {
-    onClearStepOverride?.();
+    setExplainText(null);
     const nextIdx = Math.min(steps.length - 1, stepIndex + 1);
     const shouldKeepPlaying = playState === "playing";
     getProvider().cancel();
@@ -204,22 +208,74 @@ export function ClassroomStage({
     setSpeed(nextSpeed);
     speedRef.current = nextSpeed;
     if (playState === "playing") {
-      playStep(stepIndex, true, stepOverrideText ?? undefined);
+      playStep(stepIndex, true, explainText ?? undefined);
+    }
+  };
+
+  const handleExplainDifferently = async (mode: ExplainMode) => {
+    if (explainingMode) return;
+    const step = steps[stepIndex] ?? steps[0];
+    if (!step) return;
+
+    getProvider().cancel();
+    stopLipSync();
+    setExplainingMode(mode);
+    setExplainText("Thinking of a fresh explanation...");
+
+    try {
+      const res = await fetch("/api/ask-mrb", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          moduleId,
+          lessonId,
+          question: `Explain step ${stepIndex + 1} differently`,
+          mode,
+          currentStepText: step.text,
+        }),
+      });
+
+      if (!res.ok || !res.body) {
+        const errData = (await res.json().catch(() => ({}))) as { error?: string };
+        setExplainText(errData.error ?? step.text);
+        setExplainingMode(null);
+        return;
+      }
+
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder();
+      let full = "";
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        full += decoder.decode(value, { stream: true });
+        setExplainText(full);
+      }
+
+      setExplainingMode(null);
+      if (full.trim()) {
+        playStep(stepIndex, false, full);
+      }
+    } catch {
+      setExplainText(step.text);
+      setExplainingMode(null);
     }
   };
 
   const currentStep = steps[stepIndex] ?? steps[0];
-  const activeText = stepOverrideText ?? currentStep?.text ?? "";
+  const activeText = explainText ?? currentStep?.text ?? "";
 
   const mrbState: MrBState =
-    teacherMoodOverride ??
-    (playState === "playing"
-      ? "talking"
-      : playState === "completed"
-        ? "celebrating"
-        : playState === "paused"
-          ? "thinking"
-          : "idle");
+    explainingMode !== null
+      ? "thinking"
+      : (teacherMoodOverride ??
+        (playState === "playing"
+          ? "talking"
+          : playState === "completed"
+            ? "celebrating"
+            : playState === "paused"
+              ? "thinking"
+              : "idle"));
 
   return (
     <section aria-label="Mister B Classroom Stage" className="flex flex-col gap-4">
@@ -272,6 +328,43 @@ export function ClassroomStage({
         onSpeedChange={handleSpeedChange}
         onToggleCaptions={() => setCaptionsVisible((v) => !v)}
       />
+
+      {/* Explain differently controls */}
+      <div className="flex flex-wrap items-center gap-2 text-xs">
+        <span className="inline-flex items-center gap-1 font-medium text-ink-soft">
+          <Sparkles className="h-3.5 w-3.5 text-teal" aria-hidden="true" />
+          Explain this step differently:
+        </span>
+        {(
+          [
+            { mode: "simpler", label: "Simpler" },
+            { mode: "another-example", label: "Give another example" },
+            { mode: "go-deeper", label: "Go deeper" },
+          ] as const
+        ).map((item) => (
+          <button
+            key={item.mode}
+            type="button"
+            disabled={explainingMode !== null}
+            onClick={() => void handleExplainDifferently(item.mode)}
+            className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1 font-semibold text-ink transition-colors hover:border-teal hover:bg-muted disabled:opacity-50"
+          >
+            {explainingMode === item.mode ? (
+              <Loader2 className="h-3 w-3 animate-spin" aria-hidden="true" />
+            ) : null}
+            {item.label}
+          </button>
+        ))}
+        {explainText ? (
+          <button
+            type="button"
+            onClick={() => setExplainText(null)}
+            className="text-ink-soft underline hover:text-ink"
+          >
+            Reset to original step
+          </button>
+        ) : null}
+      </div>
     </section>
   );
 }
