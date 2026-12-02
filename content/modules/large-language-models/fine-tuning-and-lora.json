@@ -1,0 +1,89 @@
+{
+  "id": "fine-tuning-and-lora",
+  "module": "large-language-models",
+  "title": "Fine-Tuning & LoRA",
+  "estimatedMinutes": 6,
+  "prerequisites": ["prompt-engineering"],
+  "scene": "fine-tuning",
+  "steps": [
+    {
+      "text": "Sometimes prompting alone is not enough—maybe you need a specific medical format or super-fast response on a smaller model.",
+      "cue": "when-finetune",
+      "pauseMs": 600
+    },
+    {
+      "text": "Fine-tuning updates a pre-trained model's weights on your specialized dataset. Updating all 70 billion weights costs a fortune!",
+      "cue": "full-cost",
+      "pauseMs": 600
+    },
+    {
+      "text": "LoRA (Low-Rank Adaptation) freezes the giant model and trains tiny add-on adapter matrices—cutting memory use by over 90%!",
+      "cue": "lora",
+      "pauseMs": 600
+    }
+  ],
+  "definition": "Fine-tuning adapts a pre-trained model to a specialized task or style using curated training examples. LoRA freezes the original weights and trains tiny low-rank adapter layers, making customization fast and affordable.",
+  "example": "Full fine-tuning is like rebuilding a whole car engine for snow driving. LoRA is like snapping on winter tires—fast, cheap, and swappable anytime!",
+  "keyTerms": [
+    {
+      "term": "Fine-Tuning",
+      "meaning": "Continuing training of a pre-trained model on a smaller domain-specific dataset."
+    },
+    {
+      "term": "LoRA (Low-Rank Adaptation)",
+      "meaning": "A parameter-efficient fine-tuning method that trains small adapter matrices while keeping base model weights frozen."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "What is the main advantage of LoRA over full fine-tuning?",
+      "options": [
+        "It trains far fewer parameters, saving GPU memory and cost",
+        "It deletes the base model completely",
+        "It skips using training data",
+        "It only works on spreadsheets"
+      ],
+      "correctIndex": 0,
+      "explanation": "LoRA freezes base weights and updates only tiny low-rank adapters.",
+      "topic": "LoRA benefits"
+    },
+    {
+      "id": "q2",
+      "type": "true-false",
+      "prompt": "You should usually try prompting and RAG before investing in fine-tuning.",
+      "correctAnswer": true,
+      "explanation": "Prompting and RAG are faster to iterate and update; fine-tuning shines for style, format, or specialized behavior.",
+      "topic": "When to fine-tune"
+    },
+    {
+      "id": "q3",
+      "type": "fill-in-the-blank",
+      "prompt": "Training small add-on adapter weights while keeping the base model frozen is called ____.",
+      "acceptedAnswers": ["lora", "low-rank adaptation"],
+      "caseSensitive": false,
+      "explanation": "LoRA stands for Low-Rank Adaptation.",
+      "topic": "LoRA"
+    }
+  ],
+  "exercise": {
+    "id": "llm-lora-01",
+    "task": "Write lora_param_count(d_model, rank) returning the number of trainable weights in two small rank matrices A (d_model x rank) and B (rank x d_model): 2 * d_model * rank.",
+    "starterCode": "def lora_param_count(d_model, rank):\n    pass\n",
+    "tests": [
+      { "call": "lora_param_count(4096, 8)", "expected": "65536", "description": "Tiny fraction of 4096*4096=16.7M weights" },
+      { "call": "lora_param_count(512, 4)", "expected": "4096", "description": "2 * 512 * 4 = 4096" }
+    ],
+    "hints": [
+      "Matrix A has d_model * rank parameters.",
+      "Matrix B has rank * d_model parameters.",
+      "return 2 * d_model * rank"
+    ],
+    "solution": "def lora_param_count(d_model, rank):\n    return 2 * d_model * rank"
+  },
+  "summary": [
+    "Fine-tuning specializes a pre-trained model's behavior and style.",
+    "LoRA achieves this cheaply by training tiny frozen-base adapter matrices."
+  ]
+}

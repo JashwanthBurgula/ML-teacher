@@ -31,22 +31,31 @@ export function CourseSidebar({ modules, onNavigate }: CourseSidebarProps) {
 
   return (
     <nav aria-label="Course map" className="flex flex-col gap-5">
-      <div className="flex items-center justify-between border-b border-line pb-3">
+      <div className="flex items-center justify-between gap-2 border-b border-line pb-3">
         <Link
           href="/map"
           onClick={onNavigate}
-          className="inline-flex items-center gap-2 text-sm font-semibold text-teal hover:underline"
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-teal hover:underline"
         >
           <BookOpen className="h-4 w-4" aria-hidden="true" />
-          Full Course Map
+          Course Map
         </Link>
-        <Link
-          href="/dashboard"
-          onClick={onNavigate}
-          className="text-xs font-medium text-ink-soft hover:text-ink hover:underline"
-        >
-          Dashboard
-        </Link>
+        <div className="flex items-center gap-3">
+          <Link
+            href="/glossary"
+            onClick={onNavigate}
+            className="text-xs font-medium text-ink-soft hover:text-ink hover:underline"
+          >
+            Glossary
+          </Link>
+          <Link
+            href="/dashboard"
+            onClick={onNavigate}
+            className="text-xs font-medium text-ink-soft hover:text-ink hover:underline"
+          >
+            Dashboard
+          </Link>
+        </div>
       </div>
 
       <ol className="flex flex-col gap-4">

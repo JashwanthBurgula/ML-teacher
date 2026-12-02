@@ -1,0 +1,90 @@
+{
+  "id": "pytorch-basics",
+  "module": "deep-learning",
+  "title": "PyTorch Basics: Tensors & Layers",
+  "estimatedMinutes": 7,
+  "prerequisites": ["recurrent-neural-networks"],
+  "scene": "pytorch",
+  "steps": [
+    {
+      "text": "When engineers build real neural networks today, most reach for PyTorch!",
+      "cue": "pytorch",
+      "pauseMs": 500
+    },
+    {
+      "text": "PyTorch's building block is the Tensor—like a NumPy array that can run on a GPU and track gradients automatically (Autograd).",
+      "cue": "tensors",
+      "pauseMs": 600
+    },
+    {
+      "text": "With torch.nn.Linear and a few lines of training loop code, you can stack layers and let PyTorch handle backpropagation for you!",
+      "cue": "nn-module",
+      "pauseMs": 600
+    }
+  ],
+  "definition": "PyTorch is an open-source deep learning framework built around GPU-accelerated Tensors and automatic differentiation (Autograd). It lets developers define neural network layers cleanly and run gradient updates automatically.",
+  "example": "Building a network without PyTorch is like milling your own flour before baking bread. PyTorch gives you pre-tested mixing bowls (Tensors) and an automatic oven timer (Autograd) so you can focus on the recipe.",
+  "keyTerms": [
+    {
+      "term": "Tensor",
+      "meaning": "A multi-dimensional array in PyTorch (1D vector, 2D matrix, 3D+ grid) that supports GPU acceleration and gradient tracking."
+    },
+    {
+      "term": "Autograd",
+      "meaning": "PyTorch's automatic differentiation engine that computes backpropagation gradients for you."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "What are the two main superpowers of a PyTorch Tensor over a plain Python list?",
+      "options": [
+        "GPU acceleration and automatic gradient tracking",
+        "Playing MP3 music and editing PDFs",
+        "Running only on floppy disks",
+        "Replacing HTML tags"
+      ],
+      "correctIndex": 0,
+      "explanation": "PyTorch Tensors run fast vectorized math on GPUs and track operations for Autograd.",
+      "topic": "Tensors"
+    },
+    {
+      "id": "q2",
+      "type": "fill-in-the-blank",
+      "prompt": "PyTorch's automatic backpropagation engine is called ____.",
+      "acceptedAnswers": ["autograd"],
+      "caseSensitive": false,
+      "explanation": "Autograd records operations on tensors to compute gradients automatically.",
+      "topic": "Autograd"
+    },
+    {
+      "id": "q3",
+      "type": "true-false",
+      "prompt": "A 3D color image batch is commonly represented as a multi-dimensional Tensor.",
+      "correctAnswer": true,
+      "explanation": "Batches of color images are 4D tensors: (batch, channels, height, width).",
+      "topic": "Tensor dimensions"
+    }
+  ],
+  "exercise": {
+    "id": "dl-pytorch-01",
+    "task": "Write linear_layer(x, weights, bias) computing the dot product of x and weights plus bias (just like nn.Linear for 1 output neuron). Full PyTorch notebooks can also be opened in Colab!",
+    "starterCode": "def linear_layer(x, weights, bias):\n    pass\n",
+    "tests": [
+      { "call": "linear_layer([2, 3], [0.5, 1.0], 1.0)", "expected": "5.0", "description": "2*0.5 + 3*1.0 + 1.0 = 5.0" },
+      { "call": "linear_layer([1, 4], [2, -1], 3)", "expected": "1", "description": "1*2 + 4*(-1) + 3 = 1" }
+    ],
+    "hints": [
+      "Multiply matching elements of x and weights using zip(x, weights).",
+      "Sum those products and add bias.",
+      "return sum(xi * wi for xi, wi in zip(x, weights)) + bias"
+    ],
+    "solution": "def linear_layer(x, weights, bias):\n    return sum(xi * wi for xi, wi in zip(x, weights)) + bias",
+    "colabUrl": "https://colab.research.google.com/"
+  },
+  "summary": [
+    "PyTorch Tensors power fast GPU math and Autograd handles backpropagation automatically.",
+    "nn.Linear layers simply compute weighted sums plus bias across tensors."
+  ]
+}

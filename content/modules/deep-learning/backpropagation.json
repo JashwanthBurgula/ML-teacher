@@ -1,0 +1,94 @@
+{
+  "id": "backpropagation",
+  "module": "deep-learning",
+  "title": "Backpropagation: How Deep Networks Learn",
+  "estimatedMinutes": 7,
+  "prerequisites": ["neural-networks"],
+  "scene": "backprop",
+  "steps": [
+    {
+      "text": "When a neural network makes a wrong guess at the end, how do millions of earlier neurons know how much blame they share?",
+      "cue": "blame",
+      "pauseMs": 600
+    },
+    {
+      "text": "That is the magic of Backpropagation! After the forward pass makes a guess, we measure the error at the output.",
+      "cue": "forward-error",
+      "pauseMs": 600
+    },
+    {
+      "text": "Then we send an error signal BACKWARD from the output layer to the input layer, assigning each weight its fair share of responsibility.",
+      "cue": "backward-pass",
+      "pauseMs": 600
+    },
+    {
+      "text": "Using the Chain Rule from calculus, every layer gets nudged slightly so the next guess is closer to the truth!",
+      "cue": "chain-rule",
+      "pauseMs": 500
+    }
+  ],
+  "definition": "Backpropagation is the algorithm that computes how much each weight in a multi-layer neural network contributed to the final error. By sending error gradients backward from output to input via the chain rule, every layer can be updated together.",
+  "example": "Think of a restaurant dish coming back too salty. The manager tells the head chef, who traces which sauce chef added extra salt and which prep cook salted the broth, so everyone adjusts just the right amount next time.",
+  "keyTerms": [
+    {
+      "term": "Backpropagation",
+      "meaning": "Propagating error gradients backward through a neural network to calculate how every weight should change."
+    },
+    {
+      "term": "Chain Rule",
+      "meaning": "A calculus rule for multiplying local slopes step by step across connected layers."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "Which direction does Backpropagation send error gradients?",
+      "options": [
+        "Backward from the output loss to earlier layers",
+        "Forward from inputs to outputs only",
+        "Randomly skipping layers",
+        "Outside the network to a web browser"
+      ],
+      "correctIndex": 0,
+      "explanation": "Backpropagation flows backward from the loss at the output toward the input layers.",
+      "topic": "Direction of backpropagation"
+    },
+    {
+      "id": "q2",
+      "type": "fill-in-the-blank",
+      "prompt": "Backpropagation multiplies slopes across layers using the calculus ____ rule.",
+      "acceptedAnswers": ["chain"],
+      "caseSensitive": false,
+      "explanation": "The chain rule links gradients from one layer to the previous layer.",
+      "topic": "Chain rule"
+    },
+    {
+      "id": "q3",
+      "type": "true-false",
+      "prompt": "Backpropagation happens before the forward pass has produced any prediction.",
+      "correctAnswer": false,
+      "explanation": "You must run the forward pass first to measure the prediction error before backpropagating.",
+      "topic": "Forward then backward"
+    }
+  ],
+  "exercise": {
+    "id": "dl-backprop-01",
+    "task": "Write chain_grad(upstream_grad, local_slope) returning round(upstream_grad * local_slope, 4).",
+    "starterCode": "def chain_grad(upstream_grad, local_slope):\n    pass\n",
+    "tests": [
+      { "call": "chain_grad(0.5, 2.0)", "expected": "1.0", "description": "Multiplies upstream by local slope" },
+      { "call": "chain_grad(-0.4, 0.25)", "expected": "-0.1", "description": "Handles negative gradients" }
+    ],
+    "hints": [
+      "The chain rule multiplies the incoming gradient by the local derivative.",
+      "Multiply upstream_grad * local_slope.",
+      "return round(upstream_grad * local_slope, 4)"
+    ],
+    "solution": "def chain_grad(upstream_grad, local_slope):\n    return round(upstream_grad * local_slope, 4)"
+  },
+  "summary": [
+    "Forward pass computes predictions; backpropagation sends error signals backward.",
+    "The chain rule assigns every weight a gradient so all layers improve together."
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "id": "history-of-ai",
+  "module": "foundations",
+  "title": "A Brief History of AI",
+  "estimatedMinutes": 5,
+  "prerequisites": ["ai-vs-ml-vs-dl"],
+  "scene": "history-of-ai",
+  "steps": [
+    {
+      "text": "Artificial Intelligence sounds brand new, yet scientists have chased this dream since the 1950s!",
+      "cue": "1950s",
+      "pauseMs": 500
+    },
+    {
+      "text": "In 1950, Alan Turing asked a famous question: Can machines think? In 1956, researchers coined the name Artificial Intelligence.",
+      "cue": "turing",
+      "pauseMs": 600
+    },
+    {
+      "text": "Early computers were slow and had tiny memories. When progress stalled, funding dried up in periods called AI Winters.",
+      "cue": "ai-winters",
+      "pauseMs": 600
+    },
+    {
+      "text": "Then three things changed in the 2010s: huge internet datasets, fast graphics chips called GPUs, and deeper neural networks.",
+      "cue": "modern-boom",
+      "pauseMs": 600
+    }
+  ],
+  "definition": "The history of AI spans from 1950s rule-based logic and early chess programs, through quiet pauses called AI Winters, to today's explosion driven by big data, fast GPUs, and deep neural networks.",
+  "example": "Think of aviation: early inventors sketched flying machines for centuries, struggled for decades, and then suddenly improved rapidly once lightweight engines and wind tunnels arrived. GPUs and internet data were AI's lightweight engines.",
+  "keyTerms": [
+    {
+      "term": "Turing Test",
+      "meaning": "A 1950 test proposed by Alan Turing to check if a machine's text responses are indistinguishable from a human's."
+    },
+    {
+      "term": "AI Winter",
+      "meaning": "A period when hype around AI outpaced results, causing funding and interest to drop."
+    },
+    {
+      "term": "GPU (Graphics Processing Unit)",
+      "meaning": "A chip originally built for video games that excels at doing thousands of neural network math calculations in parallel."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "What happened during an 'AI Winter'?",
+      "options": [
+        "Expectations were too high and funding slowed down",
+        "Computers only worked in cold weather",
+        "All neural networks turned into chatbots",
+        "Python was banned from universities"
+      ],
+      "correctIndex": 0,
+      "explanation": "AI Winters occurred when early systems could not match lofty promises, leading to reduced funding.",
+      "topic": "AI Winters"
+    },
+    {
+      "id": "q2",
+      "type": "multiple-choice",
+      "prompt": "Which three ingredients fueled the modern AI boom?",
+      "options": [
+        "Large datasets",
+        "Fast GPUs",
+        "Deep neural network architectures",
+        "Floppy disks"
+      ],
+      "correctIndices": [0, 1, 2],
+      "explanation": "Big data, parallel GPU compute, and deep architectures unlocked modern AI breakthroughs.",
+      "topic": "Modern AI drivers"
+    },
+    {
+      "id": "q3",
+      "type": "fill-in-the-blank",
+      "prompt": "The 1950 test asking whether a human judge can tell a machine apart from a person is the ____ Test.",
+      "acceptedAnswers": ["turing"],
+      "caseSensitive": false,
+      "explanation": "Alan Turing proposed the Turing Test in 1950.",
+      "topic": "Turing Test"
+    }
+  ],
+  "exercise": {
+    "id": "foundations-history-01",
+    "task": "Write ai_era(year) returning 'Early Pioneers' if year < 1974, 'AI Winters & Expert Systems' if year < 2012, and 'Deep Learning & LLM Era' for 2012 onward.",
+    "starterCode": "def ai_era(year):\n    pass\n",
+    "tests": [
+      { "call": "ai_era(1956)", "expected": "Early Pioneers", "description": "Dartmouth 1956" },
+      { "call": "ai_era(1997)", "expected": "AI Winters & Expert Systems", "description": "Deep Blue 1997" },
+      { "call": "ai_era(2023)", "expected": "Deep Learning & LLM Era", "description": "Modern LLM era" }
+    ],
+    "hints": [
+      "Check if year < 1974 first.",
+      "Then check elif year < 2012.",
+      "Otherwise return 'Deep Learning & LLM Era'."
+    ],
+    "solution": "def ai_era(year):\n    if year < 1974:\n        return \"Early Pioneers\"\n    if year < 2012:\n        return \"AI Winters & Expert Systems\"\n    return \"Deep Learning & LLM Era\""
+  },
+  "summary": [
+    "AI began in the 1950s with Alan Turing and early logic programs.",
+    "Limited compute led to AI Winters when progress slowed.",
+    "Big data, GPUs, and neural networks launched the modern AI era."
+  ]
+}

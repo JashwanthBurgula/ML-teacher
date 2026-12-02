@@ -1,0 +1,89 @@
+{
+  "id": "evaluating-llms",
+  "module": "large-language-models",
+  "title": "Evaluating LLMs: Beyond Vibes",
+  "estimatedMinutes": 6,
+  "prerequisites": ["fine-tuning-and-lora"],
+  "scene": "llm-evals",
+  "steps": [
+    {
+      "text": "When you tweak a prompt or swap models, how do you know it actually got better instead of just 'looking okay'?",
+      "cue": "vibes-trap",
+      "pauseMs": 600
+    },
+    {
+      "text": "Good AI teams build Evals: a repeatable test suite of real user questions with clear pass/fail checks!",
+      "cue": "eval-suite",
+      "pauseMs": 600
+    },
+    {
+      "text": "We combine code checks (is the JSON valid?), exact benchmarks, and LLM-as-a-Judge rubrics to catch regressions early!",
+      "cue": "judge",
+      "pauseMs": 600
+    }
+  ],
+  "definition": "LLM evaluation (evals) systematically tests model outputs against a curated set of prompts using deterministic checks, human review, or calibrated LLM-as-a-Judge scoring to measure quality and prevent regressions.",
+  "example": "Before launching a new bakery recipe, you do not just taste one crumb—you check baking time, texture, and flavor across 20 test loaves. Evals do the same for prompts and models.",
+  "keyTerms": [
+    {
+      "term": "Eval Suite",
+      "meaning": "A saved collection of test prompts and grading criteria used to measure LLM quality."
+    },
+    {
+      "term": "LLM-as-a-Judge",
+      "meaning": "Using a strong LLM with a clear rubric to grade another model's open-ended answers."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "Why are deterministic checks (like valid JSON or exact keyword checks) helpful in LLM evals?",
+      "options": [
+        "They are fast, free, and 100% consistent on every run",
+        "They replace the LLM completely",
+        "They require GPU clusters",
+        "They make outputs longer"
+      ],
+      "correctIndex": 0,
+      "explanation": "Code assertions catch format and rule violations instantly and deterministically.",
+      "topic": "Deterministic checks"
+    },
+    {
+      "id": "q2",
+      "type": "true-false",
+      "prompt": "Testing a prompt on only one example is enough to ship a reliable AI product.",
+      "correctAnswer": false,
+      "explanation": "A small change can fix one example while breaking ten others; eval suites catch regressions.",
+      "topic": "Regression testing"
+    },
+    {
+      "id": "q3",
+      "type": "fill-in-the-blank",
+      "prompt": "Using a grading rubric with a second language model to score open-ended replies is called LLM-as-a-____.",
+      "acceptedAnswers": ["judge"],
+      "caseSensitive": false,
+      "explanation": "LLM-as-a-Judge scales rubric-based grading across hundreds of test cases.",
+      "topic": "LLM-as-a-Judge"
+    }
+  ],
+  "exercise": {
+    "id": "llm-eval-01",
+    "task": "Write eval_pass_rate(outputs, required_word) returning the percentage (rounded int) of strings in outputs that contain required_word (case-insensitive).",
+    "starterCode": "def eval_pass_rate(outputs, required_word):\n    pass\n",
+    "tests": [
+      { "call": "eval_pass_rate(['Hello AI', 'Hi there', 'AI rocks'], 'ai')", "expected": "67", "description": "2 out of 3 pass -> 67%" },
+      { "call": "eval_pass_rate(['Token A', 'Token B'], 'token')", "expected": "100", "description": "All pass -> 100%" }
+    ],
+    "hints": [
+      "Count how many items out satisfy required_word.lower() in out.lower().",
+      "Divide passed by len(outputs), multiply by 100, and round().",
+      "return round((passed / len(outputs)) * 100)"
+    ],
+    "solution": "def eval_pass_rate(outputs, required_word):\n    passed = sum(1 for out in outputs if required_word.lower() in out.lower())\n    return round((passed / len(outputs)) * 100)"
+  },
+  "summary": [
+    "Evals replace guesswork with repeatable pass/fail measurements.",
+    "Combine fast code assertions with rubric-based grading to catch regressions."
+  ]
+}

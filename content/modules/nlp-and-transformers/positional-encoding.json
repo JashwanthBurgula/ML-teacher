@@ -1,0 +1,89 @@
+{
+  "id": "positional-encoding",
+  "module": "nlp-and-transformers",
+  "title": "Positional Encoding: Keeping Word Order",
+  "estimatedMinutes": 5,
+  "prerequisites": ["attention-mechanism"],
+  "scene": "positional-encoding",
+  "steps": [
+    {
+      "text": "Attention looks at all words at once in parallel—awesome for speed! Wait... if it reads everything at once, how does it know 'Dog bites man' from 'Man bites dog'?",
+      "cue": "order-matters",
+      "pauseMs": 600
+    },
+    {
+      "text": "Positional Encoding adds a unique position stamp onto every token's embedding before it enters the Transformer!",
+      "cue": "stamp",
+      "pauseMs": 600
+    },
+    {
+      "text": "Now word #1 carries 'I am at position 1' and word #3 carries 'I am at position 3', so order is never lost!",
+      "cue": "ordered-tokens",
+      "pauseMs": 500
+    }
+  ],
+  "definition": "Positional encoding adds position information to each token's embedding vector so that Transformers—which read all tokens simultaneously—can distinguish word order and distance.",
+  "example": "Handing out numbered jersey bibs before a marathon: even when all runners stand in a big crowd photo, you can immediately see who started 1st, 2nd, and 10th.",
+  "keyTerms": [
+    {
+      "term": "Positional Encoding",
+      "meaning": "A signal added to token embeddings indicating each token's index or relative distance in the sequence."
+    },
+    {
+      "term": "Parallelism",
+      "meaning": "Processing all tokens in a sequence simultaneously on a GPU instead of one after another."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "Why do Transformers need Positional Encoding?",
+      "options": [
+        "Self-Attention processes tokens in parallel and otherwise treats them like an unordered bag of words",
+        "To delete punctuation",
+        "To make files smaller on disk",
+        "To turn numbers into text"
+      ],
+      "correctIndex": 0,
+      "explanation": "Without positional stamps, Attention cannot tell which word came first.",
+      "topic": "Why positional encoding exists"
+    },
+    {
+      "id": "q2",
+      "type": "true-false",
+      "prompt": "Because of positional encoding, 'Dog chases cat' and 'Cat chases dog' produce different Transformer representations.",
+      "correctAnswer": true,
+      "explanation": "Swapping word positions changes their positional encodings.",
+      "topic": "Order sensitivity"
+    },
+    {
+      "id": "q3",
+      "type": "fill-in-the-blank",
+      "prompt": "Adding position stamps to token embeddings so Transformers know word order is called ____ encoding.",
+      "acceptedAnswers": ["positional"],
+      "caseSensitive": false,
+      "explanation": "Positional encoding injects order information.",
+      "topic": "Positional encoding"
+    }
+  ],
+  "exercise": {
+    "id": "nlp-pos-01",
+    "task": "Write add_position(embeddings) that adds index i to every coordinate of embeddings[i] and returns the updated 2D list.",
+    "starterCode": "def add_position(embeddings):\n    pass\n",
+    "tests": [
+      { "call": "add_position([[1, 2], [1, 2]])", "expected": "[[1, 2], [2, 3]]", "description": "Adds 0 to row 0 and 1 to row 1" },
+      { "call": "add_position([[0, 0], [0, 0], [0, 0]])", "expected": "[[0, 0], [1, 1], [2, 2]]", "description": "Stamps 0, 1, 2" }
+    ],
+    "hints": [
+      "Use enumerate(embeddings) to get index i and vector vec.",
+      "Add i to each v in vec.",
+      "return [[v + i for v in vec] for i, vec in enumerate(embeddings)]"
+    ],
+    "solution": "def add_position(embeddings):\n    return [[v + i for v in vec] for i, vec in enumerate(embeddings)]"
+  },
+  "summary": [
+    "Attention reads all tokens at once, so order must be injected explicitly.",
+    "Positional encoding stamps each token with its place in the sequence."
+  ]
+}

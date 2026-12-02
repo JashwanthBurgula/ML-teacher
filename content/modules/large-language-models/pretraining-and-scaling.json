@@ -1,0 +1,89 @@
+{
+  "id": "pretraining-and-scaling",
+  "module": "large-language-models",
+  "title": "Pre-training, Post-training & Scaling",
+  "estimatedMinutes": 6,
+  "prerequisites": ["how-llms-work"],
+  "scene": "pretraining",
+  "steps": [
+    {
+      "text": "Nobody hires humans to write millions of example answers for an LLM from scratch. How do LLMs learn so much?",
+      "cue": "question",
+      "pauseMs": 600
+    },
+    {
+      "text": "Phase 1 is Pre-training: the model reads trillions of tokens of text and simply practices guessing the next masked word!",
+      "cue": "pretraining",
+      "pauseMs": 600
+    },
+    {
+      "text": "Phase 2 is Post-training (Instruction Tuning & RLHF): humans and reward models teach it to be helpful, polite, and follow instructions!",
+      "cue": "post-training",
+      "pauseMs": 600
+    }
+  ],
+  "definition": "LLMs are built in two stages: massive self-supervised Pre-training on next-token prediction across diverse text, followed by Post-training (supervised fine-tuning and preference alignment) so the model follows instructions helpfully and safely.",
+  "example": "Pre-training is like reading an entire library to absorb facts and grammar. Post-training is like attending teacher training so you know how to answer student questions clearly instead of reciting random paragraphs.",
+  "keyTerms": [
+    {
+      "term": "Pre-training",
+      "meaning": "Self-supervised training on huge text corpora where the next token itself serves as the label."
+    },
+    {
+      "term": "RLHF / Alignment",
+      "meaning": "Reinforcement Learning from Human Feedback: tuning an LLM toward helpful, honest, and harmless responses."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "Where do labels come from during LLM Pre-training?",
+      "options": [
+        "Self-supervised: the actual next token in the text is the label",
+        "Manual labeling of every single word by lawyers",
+        "Random number generators",
+        "Only Python docstrings"
+      ],
+      "correctIndex": 0,
+      "explanation": "Next-token prediction creates free training signals directly from raw text.",
+      "topic": "Self-supervised pre-training"
+    },
+    {
+      "id": "q2",
+      "type": "true-false",
+      "prompt": "A base pre-trained model without post-training often just continues text rather than answering questions conversationally.",
+      "correctAnswer": true,
+      "explanation": "Post-training teaches chat behavior, instruction following, and safety refusals.",
+      "topic": "Post-training"
+    },
+    {
+      "id": "q3",
+      "type": "fill-in-the-blank",
+      "prompt": "Making an LLM helpful and safe using human preference signals is called ____.",
+      "acceptedAnswers": ["alignment", "rlhf"],
+      "caseSensitive": false,
+      "explanation": "Alignment (including RLHF) steers models toward human intent and safety.",
+      "topic": "Alignment"
+    }
+  ],
+  "exercise": {
+    "id": "llm-pretrain-01",
+    "task": "Write make_next_token_pairs(tokens) returning a list of (context_list, target_token) tuples for each prefix starting at length 1.",
+    "starterCode": "def make_next_token_pairs(tokens):\n    pass\n",
+    "tests": [
+      { "call": "make_next_token_pairs(['I', 'like', 'AI'])", "expected": "[(['I'], 'like'), (['I', 'like'], 'AI')]", "description": "Creates 2 self-supervised pairs" },
+      { "call": "make_next_token_pairs(['A', 'B'])", "expected": "[(['A'], 'B')]", "description": "Creates 1 pair" }
+    ],
+    "hints": [
+      "Loop i from 1 to len(tokens) - 1.",
+      "Context is tokens[:i] and target is tokens[i].",
+      "return [(tokens[:i], tokens[i]) for i in range(1, len(tokens))]"
+    ],
+    "solution": "def make_next_token_pairs(tokens):\n    return [(tokens[:i], tokens[i]) for i in range(1, len(tokens))]"
+  },
+  "summary": [
+    "Pre-training learns language and world knowledge via self-supervised next-token prediction.",
+    "Post-training shapes the model into a helpful, safe assistant."
+  ]
+}

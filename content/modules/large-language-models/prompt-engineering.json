@@ -1,0 +1,88 @@
+{
+  "id": "prompt-engineering",
+  "module": "large-language-models",
+  "title": "Prompt Engineering That Actually Works",
+  "estimatedMinutes": 6,
+  "prerequisites": ["pretraining-and-scaling"],
+  "scene": "prompting",
+  "steps": [
+    {
+      "text": "Because an LLM predicts what continues your input, the clearer your prompt, the better the continuation!",
+      "cue": "clarity",
+      "pauseMs": 500
+    },
+    {
+      "text": "Three habits boost results fast: give a clear role, state the exact output format, and include 1 or 2 short examples (few-shot prompting).",
+      "cue": "few-shot",
+      "pauseMs": 600
+    },
+    {
+      "text": "For tricky math or logic, asking the model to 'think step by step' (Chain-of-Thought) lets it use extra tokens as scratchpad space!",
+      "cue": "cot",
+      "pauseMs": 600
+    }
+  ],
+  "definition": "Prompt engineering is designing clear instructions, context, constraints, and examples so an LLM reliably produces accurate, well-formatted outputs without changing model weights.",
+  "example": "Saying 'Write something about Python' gives vague fluff. Saying 'Explain Python lists to a 12-year-old in 3 bullet points with 1 grocery example' gets an instant bullseye.",
+  "keyTerms": [
+    {
+      "term": "Few-Shot Prompting",
+      "meaning": "Providing a few input-output examples inside the prompt so the model matches your exact style or format."
+    },
+    {
+      "term": "Chain-of-Thought",
+      "meaning": "Encouraging the model to write intermediate reasoning steps before giving its final answer."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "What is 'Few-Shot Prompting'?",
+      "options": [
+        "Showing 1 to 5 example input-output pairs right inside the prompt",
+        "Training the model for 5 epochs",
+        "Asking 5 unrelated questions at once",
+        "Setting temperature to 5"
+      ],
+      "correctIndex": 0,
+      "explanation": "Few-shot examples demonstrate the pattern you want the model to follow.",
+      "topic": "Few-shot prompting"
+    },
+    {
+      "id": "q2",
+      "type": "true-false",
+      "prompt": "Specifying audience, length, and output format usually improves LLM responses.",
+      "correctAnswer": true,
+      "explanation": "Clear constraints narrow down ambiguity in next-token prediction.",
+      "topic": "Prompt constraints"
+    },
+    {
+      "id": "q3",
+      "type": "fill-in-the-blank",
+      "prompt": "Asking an LLM to reason step by step before answering is called ____-of-Thought.",
+      "acceptedAnswers": ["chain"],
+      "caseSensitive": false,
+      "explanation": "Chain-of-Thought gives the model scratchpad tokens for multi-step reasoning.",
+      "topic": "Chain-of-Thought"
+    }
+  ],
+  "exercise": {
+    "id": "llm-prompt-01",
+    "task": "Write build_few_shot_prompt(examples, question) where examples is a list of (q, a) tuples. Format each as 'Q: {q}\\nA: {a}' separated by '\\n', followed by '\\nQ: {question}\\nA:'.",
+    "starterCode": "def build_few_shot_prompt(examples, question):\n    pass\n",
+    "tests": [
+      { "call": "build_few_shot_prompt([('2+2', '4')], '3+3')", "expected": "Q: 2+2\nA: 4\nQ: 3+3\nA:", "description": "Formats one example plus target question" }
+    ],
+    "hints": [
+      "Format each (q, a) pair into f'Q: {q}\\nA: {a}'.",
+      "Join all formatted examples with '\\n'.",
+      "Append f'\\nQ: {question}\\nA:' at the end."
+    ],
+    "solution": "def build_few_shot_prompt(examples, question):\n    lines = [f\"Q: {q}\\nA: {a}\" for q, a in examples]\n    lines.append(f\"Q: {question}\\nA:\")\n    return \"\\n\".join(lines)"
+  },
+  "summary": [
+    "Clear roles, formats, and constraints dramatically sharpen LLM answers.",
+    "Few-shot examples and step-by-step reasoning unlock consistent accuracy."
+  ]
+}

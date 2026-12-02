@@ -1,0 +1,89 @@
+{
+  "id": "decision-trees-and-forests",
+  "module": "classical-machine-learning",
+  "title": "Decision Trees & Random Forests",
+  "estimatedMinutes": 6,
+  "prerequisites": ["classification-basics"],
+  "scene": "decision-tree",
+  "steps": [
+    {
+      "text": "Ever played 20 Questions? A Decision Tree learns a flowchart of yes/no questions directly from your data!",
+      "cue": "tree-flow",
+      "pauseMs": 500
+    },
+    {
+      "text": "Is it raining? Yes -> Bring umbrella. No -> Check UV index. Each split divides the data into cleaner groups.",
+      "cue": "splits",
+      "pauseMs": 600
+    },
+    {
+      "text": "One tree can memorize quirks in data. A Random Forest grows hundreds of slightly different trees and takes a majority vote!",
+      "cue": "forest-vote",
+      "pauseMs": 600
+    }
+  ],
+  "definition": "A Decision Tree predicts by asking a learned sequence of feature threshold questions. A Random Forest combines many trees trained on random subsets of data and features, averaging or voting for much higher accuracy.",
+  "example": "Ask one friend to guess the weight of a jar of marbles and they might miss wildly. Ask 100 friends independently and take the average—the crowd's wisdom is remarkably accurate. That is a Random Forest.",
+  "keyTerms": [
+    {
+      "term": "Decision Tree",
+      "meaning": "A flowchart-like model that splits data step by step using simple if-else rules learned from data."
+    },
+    {
+      "term": "Random Forest",
+      "meaning": "An ensemble of many diverse decision trees whose votes are combined for stronger, steadier predictions."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "Why does a Random Forest usually beat a single Decision Tree?",
+      "options": [
+        "Combining many varied trees reduces individual mistakes and memorization",
+        "It uses only one question",
+        "It deletes half the dataset",
+        "It runs without numbers"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ensemble voting cancels out individual tree variance.",
+      "topic": "Random Forests"
+    },
+    {
+      "id": "q2",
+      "type": "true-false",
+      "prompt": "Decision Trees are easy for humans to inspect because each branch is an explicit rule.",
+      "correctAnswer": true,
+      "explanation": "You can trace every prediction down the tree's if-else questions.",
+      "topic": "Interpretability"
+    },
+    {
+      "id": "q3",
+      "type": "fill-in-the-blank",
+      "prompt": "Combining predictions from many models (like trees in a Random Forest) is called an ____ method.",
+      "acceptedAnswers": ["ensemble"],
+      "caseSensitive": false,
+      "explanation": "Random Forests are an ensemble learning method.",
+      "topic": "Ensemble learning"
+    }
+  ],
+  "exercise": {
+    "id": "ml-forest-01",
+    "task": "Write forest_vote(tree_predictions) that returns the majority vote ('Yes' or 'No') from a list of tree predictions (odd length).",
+    "starterCode": "def forest_vote(tree_predictions):\n    pass\n",
+    "tests": [
+      { "call": "forest_vote(['Yes', 'No', 'Yes'])", "expected": "Yes", "description": "2 Yes vs 1 No" },
+      { "call": "forest_vote(['No', 'No', 'Yes', 'No', 'Yes'])", "expected": "No", "description": "3 No vs 2 Yes" }
+    ],
+    "hints": [
+      "Count how many times 'Yes' appears with tree_predictions.count('Yes').",
+      "Compare with tree_predictions.count('No').",
+      "Return 'Yes' if yes_count > len(tree_predictions) / 2 else 'No'."
+    ],
+    "solution": "def forest_vote(tree_predictions):\n    return \"Yes\" if tree_predictions.count(\"Yes\") > len(tree_predictions) / 2 else \"No\""
+  },
+  "summary": [
+    "Decision Trees split data into pure branches using learned yes/no questions.",
+    "Random Forests vote across many diverse trees to prevent overfitting."
+  ]
+}

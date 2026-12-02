@@ -1,0 +1,103 @@
+{
+  "id": "how-machines-learn",
+  "module": "foundations",
+  "title": "How Machines Learn",
+  "estimatedMinutes": 6,
+  "prerequisites": ["types-of-ai"],
+  "scene": "how-machines-learn",
+  "steps": [
+    {
+      "text": "How does a computer actually 'learn' without a brain? It uses a four-step practice loop!",
+      "cue": "loop-start",
+      "pauseMs": 500
+    },
+    {
+      "text": "Step 1: Guess. The model starts with random numbers and makes a prediction.",
+      "cue": "guess",
+      "pauseMs": 500
+    },
+    {
+      "text": "Step 2: Measure Error. It checks how far its guess was from the real answer.",
+      "cue": "loss",
+      "pauseMs": 500
+    },
+    {
+      "text": "Step 3: Adjust. It nudges its internal numbers slightly in the direction that shrinks the error.",
+      "cue": "update",
+      "pauseMs": 500
+    },
+    {
+      "text": "Repeat that loop thousands of times and the guesses get amazingly accurate!",
+      "cue": "repeat",
+      "pauseMs": 500
+    }
+  ],
+  "definition": "Machine learning works through an iterative training loop: the model makes a prediction, measures its error against real examples using a loss function, and adjusts its internal parameters to reduce that error over many rounds.",
+  "example": "Think of learning to throw darts blindfolded while a friend says '2 inches too high' or '1 inch to the left'. After each throw, you nudge your aim using their feedback until you hit the bullseye.",
+  "keyTerms": [
+    {
+      "term": "Training Loop",
+      "meaning": "The repeated cycle of guessing, measuring error, and updating model weights."
+    },
+    {
+      "term": "Parameters (Weights)",
+      "meaning": "The adjustable numbers inside a model that change during training."
+    },
+    {
+      "term": "Epoch",
+      "meaning": "One complete pass through the entire training dataset."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "What is the correct order of one training step?",
+      "options": [
+        "Predict -> Measure error -> Adjust weights",
+        "Adjust weights -> Delete data -> Predict",
+        "Compile -> Reboot -> Predict",
+        "Measure error -> Guess randomly forever"
+      ],
+      "correctIndex": 0,
+      "explanation": "Models predict first, measure how wrong they were, and adjust weights accordingly.",
+      "topic": "Training loop"
+    },
+    {
+      "id": "q2",
+      "type": "fill-in-the-blank",
+      "prompt": "One full pass through the whole training dataset is called an ____.",
+      "acceptedAnswers": ["epoch"],
+      "caseSensitive": false,
+      "explanation": "An epoch equals one complete pass over all training examples.",
+      "topic": "Epoch"
+    },
+    {
+      "id": "q3",
+      "type": "true-false",
+      "prompt": "A machine learning model knows the exact right weights before seeing any data.",
+      "correctAnswer": false,
+      "explanation": "Models start with random weights and improve them step by step using training data.",
+      "topic": "Initialization"
+    }
+  ],
+  "exercise": {
+    "id": "foundations-how-learn-01",
+    "task": "Write nudge_guess(guess, target, rate) that moves guess toward target by returning guess + rate * (target - guess).",
+    "starterCode": "def nudge_guess(guess, target, rate):\n    pass\n",
+    "tests": [
+      { "call": "nudge_guess(0, 10, 0.5)", "expected": "5.0", "description": "Moves halfway to target" },
+      { "call": "nudge_guess(8, 10, 0.25)", "expected": "8.5", "description": "Moves 25% of remaining gap" }
+    ],
+    "hints": [
+      "Find the error: target - guess.",
+      "Multiply the error by rate.",
+      "return guess + rate * (target - guess)"
+    ],
+    "solution": "def nudge_guess(guess, target, rate):\n    return guess + rate * (target - guess)"
+  },
+  "summary": [
+    "Learning is a feedback loop: Predict, Measure Error, Adjust.",
+    "Small updates repeated over many examples turn random guesses into smart predictions."
+  ]
+}

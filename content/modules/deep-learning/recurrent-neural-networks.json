@@ -1,0 +1,89 @@
+{
+  "id": "recurrent-neural-networks",
+  "module": "deep-learning",
+  "title": "Recurrent Neural Networks (RNNs) & Sequences",
+  "estimatedMinutes": 6,
+  "prerequisites": ["convolutional-neural-networks"],
+  "scene": "rnn",
+  "steps": [
+    {
+      "text": "Some data comes in order—like words in a sentence, heartbeats over time, or music notes. Order changes the meaning!",
+      "cue": "sequence",
+      "pauseMs": 500
+    },
+    {
+      "text": "A Recurrent Neural Network (RNN) reads one item at a time and passes a short-term memory note—called a Hidden State—to the next step.",
+      "cue": "hidden-state",
+      "pauseMs": 600
+    },
+    {
+      "text": "RNNs and LSTMs powered early translation, though reading word-by-word made long paragraphs slow and forgetful—setting the stage for Transformers!",
+      "cue": "limits",
+      "pauseMs": 600
+    }
+  ],
+  "definition": "A Recurrent Neural Network (RNN) processes sequences step by step while carrying forward a hidden state that summarizes what it has seen so far.",
+  "example": "Reading a mystery novel one page at a time: after each page you update a small mental sticky note ('Suspect A has an alibi') and carry that note into the next page.",
+  "keyTerms": [
+    {
+      "term": "Hidden State",
+      "meaning": "The running summary vector an RNN passes from one time step to the next."
+    },
+    {
+      "term": "LSTM",
+      "meaning": "Long Short-Term Memory: an upgraded RNN cell with gates to remember important clues over longer sequences."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "What lets an RNN remember earlier items in a sequence?",
+      "options": [
+        "Its hidden state passed from step to step",
+        "Deleting previous words",
+        "Image max pooling",
+        "Random restarts"
+      ],
+      "correctIndex": 0,
+      "explanation": "The hidden state carries context forward across sequence steps.",
+      "topic": "Hidden state"
+    },
+    {
+      "id": "q2",
+      "type": "true-false",
+      "prompt": "Standard RNNs can process every word of a 1,000-word essay in parallel without waiting step by step.",
+      "correctAnswer": false,
+      "explanation": "RNNs are sequential: step t depends on the hidden state from step t-1.",
+      "topic": "Sequential bottleneck"
+    },
+    {
+      "id": "q3",
+      "type": "fill-in-the-blank",
+      "prompt": "The running memory vector passed between steps in an RNN is called the ____ state.",
+      "acceptedAnswers": ["hidden"],
+      "caseSensitive": false,
+      "explanation": "RNNs update and pass a hidden state at every time step.",
+      "topic": "RNN memory"
+    }
+  ],
+  "exercise": {
+    "id": "dl-rnn-01",
+    "task": "Write run_rnn_steps(inputs) starting with state = 0, updating state = round(0.5 * state + x, 2) for each x in inputs, and returning the final state.",
+    "starterCode": "def run_rnn_steps(inputs):\n    pass\n",
+    "tests": [
+      { "call": "run_rnn_steps([2, 4])", "expected": "5.0", "description": "State 0 -> 2.0 -> 5.0" },
+      { "call": "run_rnn_steps([1, 1, 1])", "expected": "1.75", "description": "Accumulates decaying memory" }
+    ],
+    "hints": [
+      "Initialize state = 0.",
+      "Loop for x in inputs: state = round(0.5 * state + x, 2).",
+      "Return state after the loop."
+    ],
+    "solution": "def run_rnn_steps(inputs):\n    state = 0\n    for x in inputs:\n        state = round(0.5 * state + x, 2)\n    return state"
+  },
+  "summary": [
+    "RNNs read sequences step by step using a running hidden state.",
+    "Because each step waits for the previous one, Transformers later replaced RNNs for large language tasks."
+  ]
+}

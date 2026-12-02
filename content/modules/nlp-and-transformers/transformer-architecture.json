@@ -1,0 +1,89 @@
+{
+  "id": "transformer-architecture",
+  "module": "nlp-and-transformers",
+  "title": "The Transformer Architecture",
+  "estimatedMinutes": 7,
+  "prerequisites": ["positional-encoding"],
+  "scene": "transformer",
+  "steps": [
+    {
+      "text": "In 2017, a landmark paper called 'Attention Is All You Need' introduced the Transformer—the engine inside modern AI!",
+      "cue": "2017-paper",
+      "pauseMs": 600
+    },
+    {
+      "text": "Inside each Transformer block, two teams take turns: Multi-Head Attention mixes context across words, and a Feed-Forward Network thinks deeply about each token.",
+      "cue": "block-parts",
+      "pauseMs": 600
+    },
+    {
+      "text": "Residual skip connections act like express lanes so signals and gradients flow cleanly through dozens of stacked blocks!",
+      "cue": "skip-lanes",
+      "pauseMs": 600
+    }
+  ],
+  "definition": "A Transformer is a deep neural network built from stacked blocks of Multi-Head Self-Attention and Feed-Forward Neural Networks, stabilized by residual connections and layer normalization.",
+  "example": "Think of a magazine editing team: first, writers compare notes across the whole article (Attention), then each writer polishes their own paragraph (Feed-Forward), passing clean drafts down a stack of editing rounds.",
+  "keyTerms": [
+    {
+      "term": "Multi-Head Attention",
+      "meaning": "Running several Attention spotlights in parallel so the model can track grammar, pronouns, and tone at the same time."
+    },
+    {
+      "term": "Residual Connection",
+      "meaning": "A shortcut adding a layer's input directly to its output (x + layer(x)) so deep networks train smoothly."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "What are the two core sub-layers inside a standard Transformer block?",
+      "options": [
+        "Multi-Head Attention and a Feed-Forward Network",
+        "Max Pooling and k-Means",
+        "SQL and CSS",
+        "Decision Trees and SVMs"
+      ],
+      "correctIndex": 0,
+      "explanation": "Transformer blocks alternate Attention (token communication) and Feed-Forward layers (per-token processing).",
+      "topic": "Transformer block"
+    },
+    {
+      "id": "q2",
+      "type": "true-false",
+      "prompt": "Multi-Head Attention lets a Transformer attend to different relationships (like syntax and meaning) simultaneously.",
+      "correctAnswer": true,
+      "explanation": "Multiple attention heads specialize in distinct contextual patterns.",
+      "topic": "Multi-Head Attention"
+    },
+    {
+      "id": "q3",
+      "type": "fill-in-the-blank",
+      "prompt": "Adding a layer's input directly to its output (x + layer(x)) is called a ____ connection.",
+      "acceptedAnswers": ["residual", "skip"],
+      "caseSensitive": false,
+      "explanation": "Residual (skip) connections keep gradients healthy in deep Transformers.",
+      "topic": "Residual connections"
+    }
+  ],
+  "exercise": {
+    "id": "nlp-transformer-01",
+    "task": "Write residual_add(x, layer_out) returning a new list where each element is x[i] + layer_out[i].",
+    "starterCode": "def residual_add(x, layer_out):\n    pass\n",
+    "tests": [
+      { "call": "residual_add([1, 2, 3], [0.5, -1, 2])", "expected": "[1.5, 1, 5]", "description": "Adds input and layer output" },
+      { "call": "residual_add([10, 20], [1, 2])", "expected": "[11, 22]", "description": "Simple residual sum" }
+    ],
+    "hints": [
+      "Pair x and layer_out with zip(x, layer_out).",
+      "Add each pair a + b.",
+      "return [a + b for a, b in zip(x, layer_out)]"
+    ],
+    "solution": "def residual_add(x, layer_out):\n    return [a + b for a, b in zip(x, layer_out)]"
+  },
+  "summary": [
+    "Transformers stack Multi-Head Attention and Feed-Forward blocks.",
+    "Residual connections keep signals flowing cleanly across deep stacks."
+  ]
+}

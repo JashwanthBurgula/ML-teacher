@@ -1,0 +1,84 @@
+{
+  "id": "probability-and-statistics",
+  "module": "python-and-math-for-ai",
+  "title": "Probability & Statistics for AI",
+  "estimatedMinutes": 6,
+  "prerequisites": ["linear-algebra-intuition"],
+  "scene": "probability",
+  "steps": [
+    {
+      "text": "AI rarely says '100% certain'. Instead, it speaks in probabilities between 0 and 1!",
+      "cue": "prob-range",
+      "pauseMs": 500
+    },
+    {
+      "text": "A spam detector might say: 92% chance this email is spam, 8% chance it is safe. All options add up to 100% (or 1.0).",
+      "cue": "sum-to-one",
+      "pauseMs": 600
+    },
+    {
+      "text": "Statistics like Mean (average) and Standard Deviation (how spread out numbers are) help us spot weird outliers in data.",
+      "cue": "stats",
+      "pauseMs": 600
+    }
+  ],
+  "definition": "Probability measures how likely an event is on a scale from 0 (impossible) to 1 (certain). Statistics summarizes data distributions with measures like mean and variance so models can handle uncertainty.",
+  "example": "A weather app predicting '70% chance of rain' is giving a probability. You decide whether to carry an umbrella based on that confidence score.",
+  "keyTerms": [
+    {
+      "term": "Probability Distribution",
+      "meaning": "A list of probabilities across all possible outcomes that sums to 1.0."
+    },
+    {
+      "term": "Mean",
+      "meaning": "The arithmetic average: sum of all values divided by how many values there are."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "If a model predicts 0.75 for 'Cat' and the only other choice is 'Dog', what must the probability for 'Dog' be?",
+      "options": ["0.25", "0.75", "1.0", "0.50"],
+      "correctIndex": 0,
+      "explanation": "Probabilities across mutually exclusive options must add up to 1.0.",
+      "topic": "Probability sum"
+    },
+    {
+      "id": "q2",
+      "type": "true-false",
+      "prompt": "A probability can be negative, such as -0.3.",
+      "correctAnswer": false,
+      "explanation": "Probabilities always lie between 0 and 1 inclusive.",
+      "topic": "Probability bounds"
+    },
+    {
+      "id": "q3",
+      "type": "fill-in-the-blank",
+      "prompt": "The sum of values divided by the count of values is the ____.",
+      "acceptedAnswers": ["mean", "average"],
+      "caseSensitive": false,
+      "explanation": "The mean is the average of a set of numbers.",
+      "topic": "Mean"
+    }
+  ],
+  "exercise": {
+    "id": "python-prob-01",
+    "task": "Write to_probabilities(counts) that converts a list of counts into probabilities rounded to 2 decimal places.",
+    "starterCode": "def to_probabilities(counts):\n    pass\n",
+    "tests": [
+      { "call": "to_probabilities([3, 1])", "expected": "[0.75, 0.25]", "description": "3 out of 4 and 1 out of 4" },
+      { "call": "to_probabilities([5, 5])", "expected": "[0.5, 0.5]", "description": "Equal split" }
+    ],
+    "hints": [
+      "Compute total = sum(counts).",
+      "Divide each c by total and round to 2 decimals.",
+      "return [round(c / total, 2) for c in counts]"
+    ],
+    "solution": "def to_probabilities(counts):\n    total = sum(counts)\n    return [round(c / total, 2) for c in counts]"
+  },
+  "summary": [
+    "AI predictions are probabilities between 0 and 1 that sum to 1.0.",
+    "Mean and spread summarize datasets before and after training."
+  ]
+}

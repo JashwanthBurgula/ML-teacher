@@ -1,0 +1,90 @@
+{
+  "id": "types-of-ai",
+  "module": "foundations",
+  "title": "Types of AI: Narrow vs General",
+  "estimatedMinutes": 5,
+  "prerequisites": ["history-of-ai"],
+  "scene": "types-of-ai",
+  "steps": [
+    {
+      "text": "Every AI app you use today—maps, voice assistants, chess bots—is what scientists call Narrow AI.",
+      "cue": "narrow-ai",
+      "pauseMs": 500
+    },
+    {
+      "text": "Narrow AI is awesome at one specific area, like translating Spanish or spotting road signs, but cannot suddenly bake bread or run a hospital.",
+      "cue": "single-skill",
+      "pauseMs": 600
+    },
+    {
+      "text": "Artificial General Intelligence (AGI) is a future idea: a system that can learn and reason across almost any human mental task.",
+      "cue": "agi",
+      "pauseMs": 600
+    },
+    {
+      "text": "Even today's smartest LLMs still have blind spots, so we are still firmly in the Narrow-to-Broadening AI world!",
+      "cue": "reality-check",
+      "pauseMs": 500
+    }
+  ],
+  "definition": "Narrow AI (or Weak AI) is designed to excel at a bounded set of tasks such as image recognition or language translation. Artificial General Intelligence (AGI) refers to a hypothetical AI that can match human flexibility across virtually any intellectual task.",
+  "example": "A rice cooker makes perfect rice every time, yet it cannot toast bread or wash dishes. Narrow AI is like a super-smart specialist appliance, whereas AGI would be like an all-purpose chef.",
+  "keyTerms": [
+    {
+      "term": "Narrow AI",
+      "meaning": "AI built and trained for specific tasks, covering every practical AI system deployed today."
+    },
+    {
+      "term": "AGI (Artificial General Intelligence)",
+      "meaning": "A theoretical AI capable of understanding, learning, and applying intelligence to any cognitive task a human can do."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "Which category describes all AI tools currently used in phones and businesses?",
+      "options": ["Narrow AI", "Artificial Superintelligence", "Alien Intelligence", "Mechanical Calculators"],
+      "correctIndex": 0,
+      "explanation": "Every real-world AI deployed today is Narrow AI focused on defined tasks.",
+      "topic": "Narrow AI"
+    },
+    {
+      "id": "q2",
+      "type": "true-false",
+      "prompt": "Artificial General Intelligence (AGI) already exists in everyday smartphones.",
+      "correctAnswer": false,
+      "explanation": "AGI remains an active research goal, not an everyday reality.",
+      "topic": "AGI status"
+    },
+    {
+      "id": "q3",
+      "type": "fill-in-the-blank",
+      "prompt": "An AI that can learn and reason across virtually any human mental task is called ____.",
+      "acceptedAnswers": ["AGI", "Artificial General Intelligence"],
+      "caseSensitive": false,
+      "explanation": "AGI stands for Artificial General Intelligence.",
+      "topic": "Definition of AGI"
+    }
+  ],
+  "exercise": {
+    "id": "foundations-types-01",
+    "task": "Write is_narrow_ai(task_count) returning True if task_count <= 5 (specialized), else False (broad/general).",
+    "starterCode": "def is_narrow_ai(task_count):\n    pass\n",
+    "tests": [
+      { "call": "is_narrow_ai(1)", "expected": "True", "description": "Single task is narrow" },
+      { "call": "is_narrow_ai(5)", "expected": "True", "description": "Boundary 5 is narrow" },
+      { "call": "is_narrow_ai(100)", "expected": "False", "description": "Broad tasks returns False" }
+    ],
+    "hints": [
+      "Compare task_count <= 5.",
+      "Return the boolean directly.",
+      "return task_count <= 5"
+    ],
+    "solution": "def is_narrow_ai(task_count):\n    return task_count <= 5"
+  },
+  "summary": [
+    "Narrow AI excels at specific tasks and powers all real-world AI today.",
+    "AGI is a future concept where one system matches broad human cognitive flexibility."
+  ]
+}

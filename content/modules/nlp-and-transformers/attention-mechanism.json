@@ -1,0 +1,94 @@
+{
+  "id": "attention-mechanism",
+  "module": "nlp-and-transformers",
+  "title": "Self-Attention: Understanding Context",
+  "estimatedMinutes": 7,
+  "prerequisites": ["word-embeddings"],
+  "scene": "attention",
+  "steps": [
+    {
+      "text": "Read this sentence: 'The trophy would not fit in the suitcase because it was too big.' What does 'it' mean?",
+      "cue": "pronoun",
+      "pauseMs": 600
+    },
+    {
+      "text": "'It' refers to the trophy! Change 'big' to 'small' and suddenly 'it' means the suitcase.",
+      "cue": "context-shift",
+      "pauseMs": 600
+    },
+    {
+      "text": "Self-Attention lets every token glance at every other token in the sentence and assign spotlight weights to the clues that matter!",
+      "cue": "spotlight",
+      "pauseMs": 600
+    },
+    {
+      "text": "Using Query, Key, and Value vectors, Attention blends context straight into every word's meaning.",
+      "cue": "qkv",
+      "pauseMs": 500
+    }
+  ],
+  "definition": "Self-Attention allows every token in a sequence to weigh how relevant all other tokens are to it and blend their information together. This solves pronoun ambiguity and long-range context in parallel.",
+  "example": "In a noisy classroom, when someone says 'it', your eyes glance directly at the person holding the trophy. Attention puts a mathematical spotlight on the exact context words that clarify meaning.",
+  "keyTerms": [
+    {
+      "term": "Self-Attention",
+      "meaning": "A mechanism where each token scores and blends information from relevant tokens in the same sequence."
+    },
+    {
+      "term": "Query, Key, Value (Q, K, V)",
+      "meaning": "Three projections per token: Query asks what it needs, Key advertises what it has, and Value supplies the content."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "What problem does Self-Attention solve in sentences like 'The animal didn't cross the street because it was tired'?",
+      "options": [
+        "Linking 'it' strongly to 'animal' using surrounding context",
+        "Counting the file size in bytes",
+        "Removing all verbs",
+        "Converting text into black-and-white images"
+      ],
+      "correctIndex": 0,
+      "explanation": "Attention connects words across a sentence so pronouns resolve accurately.",
+      "topic": "Context resolution"
+    },
+    {
+      "id": "q2",
+      "type": "multiple-choice",
+      "prompt": "Which three vectors power Attention scoring?",
+      "options": ["Query", "Key", "Value", "Compiler"],
+      "correctIndices": [0, 1, 2],
+      "explanation": "Attention compares Queries against Keys to weight and sum Values.",
+      "topic": "Q, K, V"
+    },
+    {
+      "id": "q3",
+      "type": "true-false",
+      "prompt": "Attention weights for a token add up to 1.0 (100% of its spotlight budget).",
+      "correctAnswer": true,
+      "explanation": "Softmax normalizes attention scores into weights summing to 1.0.",
+      "topic": "Attention weights"
+    }
+  ],
+  "exercise": {
+    "id": "nlp-attention-01",
+    "task": "Write blend_values(weights, values) computing the weighted sum sum(w * v) rounded to 2 decimal places.",
+    "starterCode": "def blend_values(weights, values):\n    pass\n",
+    "tests": [
+      { "call": "blend_values([0.8, 0.2], [10.0, 0.0])", "expected": "8.0", "description": "Focuses 80% on first token" },
+      { "call": "blend_values([0.5, 0.5], [2.0, 6.0])", "expected": "4.0", "description": "Even attention blend" }
+    ],
+    "hints": [
+      "Multiply each weight by its matching value using zip(weights, values).",
+      "Sum all products.",
+      "return round(sum(w * v for w, v in zip(weights, values)), 2)"
+    ],
+    "solution": "def blend_values(weights, values):\n    return round(sum(w * v for w, v in zip(weights, values)), 2)"
+  },
+  "summary": [
+    "Self-Attention spotlights whichever other words clarify a token's meaning.",
+    "Query, Key, and Value vectors compute weighted context blends across the whole sentence."
+  ]
+}

@@ -7,52 +7,94 @@
       "description": "Understand AI, Machine Learning, Deep Learning, history, types of AI, and how machines learn from data.",
       "comingSoon": false,
       "plannedLessonsCount": 6,
-      "lessonIds": ["ai-vs-ml-vs-dl"]
+      "lessonIds": [
+        "ai-vs-ml-vs-dl",
+        "history-of-ai",
+        "types-of-ai",
+        "how-machines-learn",
+        "data-and-features",
+        "supervised-vs-unsupervised"
+      ]
     },
     {
       "id": "python-and-math-for-ai",
       "order": 2,
       "title": "Python and Math for AI",
-      "description": "Build practical intuition for Python, NumPy, Pandas, vectors, probability, and calculus.",
-      "comingSoon": true,
-      "plannedLessonsCount": 8,
-      "lessonIds": []
+      "description": "Build practical intuition for Python, NumPy vectors, Pandas tables, linear algebra, probability, and calculus.",
+      "comingSoon": false,
+      "plannedLessonsCount": 6,
+      "lessonIds": [
+        "python-basics",
+        "numpy-arrays",
+        "pandas-tables",
+        "linear-algebra-intuition",
+        "probability-and-statistics",
+        "calculus-gradients"
+      ]
     },
     {
       "id": "classical-machine-learning",
       "order": 3,
       "title": "Classical Machine Learning",
-      "description": "Predict numbers and categories with regression, trees, clustering, and solid evaluation.",
+      "description": "Predict numbers and categories with regression, classification, trees, forests, k-NN, SVM, clustering, and evaluation.",
       "comingSoon": false,
-      "plannedLessonsCount": 10,
-      "lessonIds": ["linear-regression"]
+      "plannedLessonsCount": 6,
+      "lessonIds": [
+        "linear-regression",
+        "classification-basics",
+        "decision-trees-and-forests",
+        "knn-and-svm",
+        "clustering-kmeans",
+        "evaluation-and-overfitting"
+      ]
     },
     {
       "id": "deep-learning",
       "order": 4,
       "title": "Deep Learning",
-      "description": "See how layers of simple artificial neurons learn patterns in images, sound, and text.",
+      "description": "See how artificial neurons, backpropagation, optimizers, CNNs, RNNs, and PyTorch learn complex patterns.",
       "comingSoon": false,
-      "plannedLessonsCount": 7,
-      "lessonIds": ["neural-networks"]
+      "plannedLessonsCount": 6,
+      "lessonIds": [
+        "neural-networks",
+        "backpropagation",
+        "optimizers-sgd-adam",
+        "convolutional-neural-networks",
+        "recurrent-neural-networks",
+        "pytorch-basics"
+      ]
     },
     {
       "id": "nlp-and-transformers",
       "order": 5,
       "title": "Natural Language Processing & Transformers",
-      "description": "Learn how computers break text into tokens, measure meaning with embeddings, and use attention.",
-      "comingSoon": true,
+      "description": "Learn how computers split text into tokens, encode meaning in embeddings, and power Transformers with attention.",
+      "comingSoon": false,
       "plannedLessonsCount": 6,
-      "lessonIds": []
+      "lessonIds": [
+        "tokens-and-tokenizers",
+        "word-embeddings",
+        "attention-mechanism",
+        "positional-encoding",
+        "transformer-architecture",
+        "encoder-vs-decoder"
+      ]
     },
     {
       "id": "large-language-models",
       "order": 6,
       "title": "Large Language Models",
-      "description": "Discover how LLMs predict the next token, follow instructions, and stay safe and reliable.",
+      "description": "Discover how LLMs predict tokens, pre-train, follow prompts, fine-tune with LoRA, evaluate, and stay safe.",
       "comingSoon": false,
       "plannedLessonsCount": 6,
-      "lessonIds": ["how-llms-work"]
+      "lessonIds": [
+        "how-llms-work",
+        "pretraining-and-scaling",
+        "prompt-engineering",
+        "fine-tuning-and-lora",
+        "evaluating-llms",
+        "llm-safety-and-guardrails"
+      ]
     },
     {
       "id": "generative-ai",

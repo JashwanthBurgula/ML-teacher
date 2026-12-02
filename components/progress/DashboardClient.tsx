@@ -1,9 +1,11 @@
 "use client";
 
-import { Award, CheckCircle2, Flame, Sparkles } from "lucide-react";
+import { Award, CheckCircle2, Download, Flame, Sparkles } from "lucide-react";
 import Link from "next/link";
+import { useState } from "react";
 import type { SidebarModuleItem } from "@/components/layout/CourseSidebar";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
+import { downloadModuleCertificatePdf } from "@/lib/certificate";
 import { AuthPanel } from "./AuthPanel";
 import { Badges } from "./Badges";
 import { ProgressBar } from "./ProgressBar";
@@ -14,7 +16,8 @@ interface DashboardClientProps {
 }
 
 export function DashboardClient({ modules }: DashboardClientProps) {
-  const { progress } = useProgress();
+  const { progress, user } = useProgress();
+  const [certificateName, setCertificateName] = useState("");
 
   const availableLessons = modules.flatMap((m) => m.lessons);
   const completedCount = availableLessons.filter(
@@ -67,15 +70,30 @@ export function DashboardClient({ modules }: DashboardClientProps) {
         </section>
       </ScrollReveal>
 
-      {/* Module progress breakdown */}
+      {/* Module progress breakdown & Certificates */}
       <ScrollReveal delay={0.04}>
         <section aria-labelledby="modules-progress" className="flex flex-col gap-3">
-          <h2
-            id="modules-progress"
-            className="font-heading text-xl font-bold text-ink"
-          >
-            Module Progress
-          </h2>
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <h2
+              id="modules-progress"
+              className="font-heading text-xl font-bold text-ink"
+            >
+              Module Progress &amp; Certificates
+            </h2>
+            <div className="flex items-center gap-2">
+              <label htmlFor="cert-name" className="text-xs text-ink-soft">
+                Certificate name:
+              </label>
+              <input
+                id="cert-name"
+                type="text"
+                value={certificateName}
+                onChange={(e) => setCertificateName(e.target.value)}
+                placeholder={user?.email ?? "Your full name"}
+                className="rounded-lg border border-line bg-surface px-3 py-1 text-xs text-ink"
+              />
+            </div>
+          </div>
           <div className="flex flex-col gap-3">
             {modules
               .filter((m) => m.lessons.length > 0)
@@ -83,17 +101,52 @@ export function DashboardClient({ modules }: DashboardClientProps) {
                 const modCompleted = mod.lessons.filter(
                   (l) => progress.lessons[l.id]?.status === "completed"
                 ).length;
+                const allPassedAndDone =
+                  mod.lessons.length > 0 &&
+                  mod.lessons.every((l) => {
+                    const rec = progress.lessons[l.id];
+                    return rec?.status === "completed" && rec.quizPassed;
+                  });
 
                 return (
                   <div
                     key={mod.id}
                     className="rounded-xl border border-line bg-surface p-4"
                   >
-                    <ProgressBar
-                      value={modCompleted}
-                      max={mod.lessons.length}
-                      label={`${mod.order}. ${mod.title} (${modCompleted}/${mod.lessons.length})`}
-                    />
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <div className="min-w-[200px] flex-1">
+                        <ProgressBar
+                          value={modCompleted}
+                          max={mod.lessons.length}
+                          label={`${mod.order}. ${mod.title} (${modCompleted}/${mod.lessons.length})`}
+                        />
+                      </div>
+
+                      {allPassedAndDone ? (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            downloadModuleCertificatePdf({
+                              learnerName:
+                                certificateName.trim() ||
+                                user?.email ||
+                                "AI Academy Graduate",
+                              moduleTitle: mod.title,
+                              lessonCount: mod.lessons.length,
+                              completionDate: new Date().toLocaleDateString(),
+                            })
+                          }
+                          className="inline-flex items-center gap-1.5 rounded-lg bg-board px-3 py-1.5 text-xs font-semibold text-chalk-yellow transition-transform hover:-translate-y-0.5"
+                        >
+                          <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                          Download Certificate (PDF)
+                        </button>
+                      ) : (
+                        <span className="text-xs text-ink-soft">
+                          Finish all lessons &amp; quizzes for PDF certificate
+                        </span>
+                      )}
+                    </div>
                     <ul className="mt-3 flex flex-wrap gap-2">
                       {mod.lessons.map((lesson) => {
                         const rec = progress.lessons[lesson.id];

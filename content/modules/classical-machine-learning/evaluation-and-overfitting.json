@@ -1,0 +1,93 @@
+{
+  "id": "evaluation-and-overfitting",
+  "module": "classical-machine-learning",
+  "title": "Evaluation Metrics & Overfitting",
+  "estimatedMinutes": 7,
+  "prerequisites": ["clustering-kmeans"],
+  "scene": "overfitting",
+  "steps": [
+    {
+      "text": "Imagine a student who memorizes exact answers to last year's test without understanding. On a new test, they flop!",
+      "cue": "memorizing",
+      "pauseMs": 600
+    },
+    {
+      "text": "In AI, that is called Overfitting: 99% score on training data, poor score on new unseen data.",
+      "cue": "overfit-curve",
+      "pauseMs": 600
+    },
+    {
+      "text": "And accuracy alone can fool you! If 99% of emails are safe, a lazy bot saying 'always safe' gets 99% accuracy while missing every spam!",
+      "cue": "metrics",
+      "pauseMs": 600
+    },
+    {
+      "text": "That is why we also measure Precision (when we sound the alarm, how often are we right?) and Recall (how many real threats did we catch?).",
+      "cue": "precision-recall",
+      "pauseMs": 600
+    }
+  ],
+  "definition": "Overfitting happens when a model memorizes noise in training data and fails on new inputs. Evaluation metrics like Precision and Recall give a fairer picture than raw accuracy, especially on imbalanced datasets.",
+  "example": "A smoke alarm that rings every time you make toast has high Recall (catches every fire) but terrible Precision (too many false alarms). Good AI balances both.",
+  "keyTerms": [
+    {
+      "term": "Overfitting",
+      "meaning": "When a model fits training noise too closely and performs poorly on unseen test data."
+    },
+    {
+      "term": "Precision",
+      "meaning": "Out of all positive predictions made by the model, the fraction that were actually true."
+    },
+    {
+      "term": "Recall",
+      "meaning": "Out of all actual positive cases in the data, the fraction the model successfully caught."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "A model scores 99% on training examples and 58% on the test set. What is happening?",
+      "options": ["Overfitting", "Underfitting", "Perfect generalization", "Hardware failure"],
+      "correctIndex": 0,
+      "explanation": "A huge gap between training and test performance is the classic sign of overfitting.",
+      "topic": "Overfitting"
+    },
+    {
+      "id": "q2",
+      "type": "single-choice",
+      "prompt": "Which metric asks: 'Of all the real positive cases, how many did we catch?'",
+      "options": ["Recall", "Precision", "Learning Rate", "Batch Size"],
+      "correctIndex": 0,
+      "explanation": "Recall = true positives / (true positives + false negatives).",
+      "topic": "Recall"
+    },
+    {
+      "id": "q3",
+      "type": "true-false",
+      "prompt": "Accuracy can be misleading when one class is very rare (like 1% fraud).",
+      "correctAnswer": true,
+      "explanation": "Predicting 'not fraud' for everything would achieve 99% accuracy while catching zero fraud.",
+      "topic": "Imbalanced accuracy"
+    }
+  ],
+  "exercise": {
+    "id": "ml-eval-01",
+    "task": "Write precision_score(tp, fp) returning round(tp / (tp + fp), 2), or 0.0 if tp + fp == 0.",
+    "starterCode": "def precision_score(tp, fp):\n    pass\n",
+    "tests": [
+      { "call": "precision_score(8, 2)", "expected": "0.8", "description": "8 true positives, 2 false positives" },
+      { "call": "precision_score(0, 0)", "expected": "0.0", "description": "Zero division safe guard" }
+    ],
+    "hints": [
+      "Guard against tp + fp == 0 first.",
+      "Compute tp / (tp + fp).",
+      "return 0.0 if tp + fp == 0 else round(tp / (tp + fp), 2)"
+    ],
+    "solution": "def precision_score(tp, fp):\n    if tp + fp == 0:\n        return 0.0\n    return round(tp / (tp + fp), 2)"
+  },
+  "summary": [
+    "Overfitting means memorizing training noise instead of learning general rules.",
+    "Precision and Recall reveal false alarms and missed detections when accuracy falls short."
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "id": "encoder-vs-decoder",
+  "module": "nlp-and-transformers",
+  "title": "Encoders vs Decoders",
+  "estimatedMinutes": 6,
+  "prerequisites": ["transformer-architecture"],
+  "scene": "encoder-decoder",
+  "steps": [
+    {
+      "text": "Not all Transformers work the exact same way! They come in two main flavors: Encoders and Decoders.",
+      "cue": "two-flavors",
+      "pauseMs": 500
+    },
+    {
+      "text": "An Encoder (like BERT) reads the ENTIRE sentence at once—looking both left and right—making it awesome for embeddings and search!",
+      "cue": "encoder",
+      "pauseMs": 600
+    },
+    {
+      "text": "A Decoder (like Claude or GPT) uses a causal mask so it can only peek backward, predicting one new token at a time!",
+      "cue": "decoder",
+      "pauseMs": 600
+    }
+  ],
+  "definition": "Encoder Transformers use bidirectional attention to read full inputs for classification and embeddings, while Decoder Transformers use causal masking to look only at earlier tokens and generate text step by step.",
+  "example": "An Encoder is like a detective reading an entire letter front-to-back to summarize its topic. A Decoder is like a storyteller writing the next sentence without peeking at a future ending.",
+  "keyTerms": [
+    {
+      "term": "Encoder",
+      "meaning": "A Transformer style with bidirectional attention ideal for understanding, classifying, and embedding text."
+    },
+    {
+      "term": "Decoder (Causal)",
+      "meaning": "A Transformer style that masks future tokens so it can generate text left-to-right one token at a time."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "Which Transformer family powers autoregressive chatbots that generate replies token by token?",
+      "options": ["Decoder-only Transformers", "Encoder-only Transformers", "k-Means", "Max Pooling"],
+      "correctIndex": 0,
+      "explanation": "Causal Decoder models generate the next token conditioned only on prior tokens.",
+      "topic": "Decoders"
+    },
+    {
+      "id": "q2",
+      "type": "true-false",
+      "prompt": "An Encoder model can look at tokens both to the left and right of a word when computing embeddings.",
+      "correctAnswer": true,
+      "explanation": "Bidirectional attention gives Encoders full-sentence context.",
+      "topic": "Encoders"
+    },
+    {
+      "id": "q3",
+      "type": "fill-in-the-blank",
+      "prompt": "Hiding future words during generation so a Decoder only looks backward is called ____ masking.",
+      "acceptedAnswers": ["causal"],
+      "caseSensitive": false,
+      "explanation": "Causal masking prevents peeking at future tokens.",
+      "topic": "Causal masking"
+    }
+  ],
+  "exercise": {
+    "id": "nlp-encdec-01",
+    "task": "Write causal_visible(tokens, current_index) returning only the slice of tokens from index 0 up to and including current_index.",
+    "starterCode": "def causal_visible(tokens, current_index):\n    pass\n",
+    "tests": [
+      { "call": "causal_visible(['The', 'cat', 'sat'], 1)", "expected": "['The', 'cat']", "description": "Sees tokens 0 and 1" },
+      { "call": "causal_visible(['Hi', 'there'], 0)", "expected": "['Hi']", "description": "At index 0 sees only first token" }
+    ],
+    "hints": [
+      "Python list slicing tokens[:end] excludes end.",
+      "Use current_index + 1 as the slice end.",
+      "return tokens[:current_index + 1]"
+    ],
+    "solution": "def causal_visible(tokens, current_index):\n    return tokens[:current_index + 1]"
+  },
+  "summary": [
+    "Encoders read full inputs bidirectionally—great for search embeddings and classification.",
+    "Decoders mask future tokens and generate text step by step."
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "id": "tokens-and-tokenizers",
+  "module": "nlp-and-transformers",
+  "title": "Tokens & Subword Tokenization",
+  "estimatedMinutes": 6,
+  "prerequisites": ["neural-networks"],
+  "scene": "tokenization",
+  "steps": [
+    {
+      "text": "Computers cannot pass English letters directly into matrix multiplication. First, we chop text into pieces called Tokens!",
+      "cue": "chop",
+      "pauseMs": 500
+    },
+    {
+      "text": "If we split by character, sentences get super long. If we split by whole word, rare words like 'unbelievable' are unknown!",
+      "cue": "tradeoff",
+      "pauseMs": 600
+    },
+    {
+      "text": "Modern LLMs use Subword Tokenization (like BPE): common words stay whole, and long words split into familiar prefixes and roots—like 'un' + 'believ' + 'able'!",
+      "cue": "subword",
+      "pauseMs": 600
+    }
+  ],
+  "definition": "Tokenization converts raw text into integer token IDs from a fixed vocabulary. Modern subword tokenizers (such as Byte-Pair Encoding) keep frequent words intact while splitting rare words into reusable subword pieces.",
+  "example": "Think of LEGO bricks: instead of building a unique mold for every giant castle, you keep common bricks ('play', 'ing', 'un') and snap them together to spell any new word.",
+  "keyTerms": [
+    {
+      "term": "Tokenizer",
+      "meaning": "Software that splits text into tokens and maps each token to a numeric ID."
+    },
+    {
+      "term": "Subword Tokenization (BPE)",
+      "meaning": "Splitting text into frequent word chunks so any word—even brand new ones—can be represented cleanly."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "Why do modern LLMs prefer subword tokenization over whole-word dictionaries?",
+      "options": [
+        "It handles rare or newly invented words without blowing up vocabulary size",
+        "It removes all spaces from English",
+        "It makes sentences unreadable",
+        "It turns text into PNGs"
+      ],
+      "correctIndex": 0,
+      "explanation": "Subword pieces represent any word compactly from a manageable vocabulary.",
+      "topic": "Why subwords"
+    },
+    {
+      "id": "q2",
+      "type": "true-false",
+      "prompt": "One token always equals exactly one English word.",
+      "correctAnswer": false,
+      "explanation": "Long or uncommon words often split into multiple tokens, and punctuation can be its own token.",
+      "topic": "Token length"
+    },
+    {
+      "id": "q3",
+      "type": "fill-in-the-blank",
+      "prompt": "Breaking rare words into reusable prefixes and roots is called ____ tokenization.",
+      "acceptedAnswers": ["subword", "sub-word"],
+      "caseSensitive": false,
+      "explanation": "Subword tokenization balances vocabulary size and sequence length.",
+      "topic": "Subword tokenization"
+    }
+  ],
+  "exercise": {
+    "id": "nlp-tokens-01",
+    "task": "Write encode_words(sentence, vocab) that lowercases sentence, splits by spaces, and returns a list of integer IDs from dict vocab (using 0 if a word is unknown).",
+    "starterCode": "def encode_words(sentence, vocab):\n    pass\n",
+    "tests": [
+      { "call": "encode_words('Hello AI world', {'hello': 1, 'ai': 2})", "expected": "[1, 2, 0]", "description": "Maps known words and uses 0 for unknown" },
+      { "call": "encode_words('AI', {'ai': 5})", "expected": "[5]", "description": "Single lowercased token" }
+    ],
+    "hints": [
+      "Split sentence.lower().split() into words.",
+      "Use vocab.get(w, 0) for each word w.",
+      "return [vocab.get(w, 0) for w in sentence.lower().split()]"
+    ],
+    "solution": "def encode_words(sentence, vocab):\n    return [vocab.get(w, 0) for w in sentence.lower().split()]"
+  },
+  "summary": [
+    "Tokenizers convert text into integer IDs that neural networks can read.",
+    "Subword tokenization keeps common words whole and splits rare words into familiar pieces."
+  ]
+}

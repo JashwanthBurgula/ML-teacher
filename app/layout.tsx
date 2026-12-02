@@ -8,7 +8,14 @@ import "@fontsource/fraunces/600.css";
 import { ClassroomShell } from "@/components/layout/ClassroomShell";
 import type { SidebarModuleItem } from "@/components/layout/CourseSidebar";
 import { ProgressProvider } from "@/components/progress/ProgressProvider";
-import { loadAllModulesWithLessons } from "@/lib/content";
+import type {
+  SearchableLesson,
+  SearchableTerm,
+} from "@/components/search/GlobalSearch";
+import {
+  getAllGlossaryEntries,
+  loadAllModulesWithLessons,
+} from "@/lib/content";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -47,6 +54,22 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     (sum, mod) => sum + mod.lessons.length,
     0
   );
+  const searchableLessons: SearchableLesson[] = modules.flatMap((mod) =>
+    mod.lessons.map((lesson) => ({
+      id: lesson.id,
+      moduleId: mod.id,
+      moduleTitle: mod.title,
+      title: lesson.title,
+      definition: lesson.definition,
+    }))
+  );
+  const searchableTerms: SearchableTerm[] = getAllGlossaryEntries().map((e) => ({
+    term: e.term,
+    meaning: e.meaning,
+    lessonId: e.lessonId,
+    lessonTitle: e.lessonTitle,
+    moduleId: e.moduleId,
+  }));
 
   return (
     <html
@@ -61,6 +84,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <ClassroomShell
             modules={sidebarModules}
             totalAvailableLessons={totalAvailableLessons}
+            searchableLessons={searchableLessons}
+            searchableTerms={searchableTerms}
           >
             {children}
           </ClassroomShell>

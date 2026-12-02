@@ -1,0 +1,94 @@
+{
+  "id": "optimizers-sgd-adam",
+  "module": "deep-learning",
+  "title": "Optimizers: SGD, Momentum, and Adam",
+  "estimatedMinutes": 6,
+  "prerequisites": ["backpropagation"],
+  "scene": "optimizers",
+  "steps": [
+    {
+      "text": "Backpropagation tells us the slope, and an Optimizer decides how boldly to step down the hill!",
+      "cue": "optimizer",
+      "pauseMs": 500
+    },
+    {
+      "text": "Plain SGD (Stochastic Gradient Descent) uses a small random mini-batch of examples at each step—fast and noisy.",
+      "cue": "sgd",
+      "pauseMs": 600
+    },
+    {
+      "text": "Adding Momentum is like rolling a heavy bowling ball downhill: it keeps speed through flat spots and smooths out bumps.",
+      "cue": "momentum",
+      "pauseMs": 600
+    },
+    {
+      "text": "Adam combines momentum with per-weight automatic step sizes—making it the go-to default optimizer in modern deep learning!",
+      "cue": "adam",
+      "pauseMs": 600
+    }
+  ],
+  "definition": "An optimizer updates neural network weights using gradients from backpropagation. SGD updates using small mini-batches, Momentum smooths steps like a rolling ball, and Adam adapts the learning rate automatically for each weight.",
+  "example": "Walking down a bumpy trail in the dark: SGD looks only at the pebble right under your foot, Momentum carries steady forward stride, and Adam adjusts stride length differently for steep rocks versus smooth paths.",
+  "keyTerms": [
+    {
+      "term": "SGD (Stochastic Gradient Descent)",
+      "meaning": "Updating weights from small random mini-batches instead of the whole dataset at once."
+    },
+    {
+      "term": "Adam",
+      "meaning": "Adaptive Moment Estimation: a widely used optimizer combining momentum and per-parameter learning-rate scaling."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "Why does SGD use mini-batches instead of all million examples on every step?",
+      "options": [
+        "It makes updates much faster and fits in GPU memory",
+        "It deletes half the training set permanently",
+        "It prevents using Python",
+        "It turns images into audio"
+      ],
+      "correctIndex": 0,
+      "explanation": "Mini-batches let GPUs make rapid, frequent weight updates within memory limits.",
+      "topic": "Mini-batch SGD"
+    },
+    {
+      "id": "q2",
+      "type": "true-false",
+      "prompt": "Adam adapts step sizes individually for different parameters.",
+      "correctAnswer": true,
+      "explanation": "Adam tracks both average gradient and squared gradient per parameter.",
+      "topic": "Adam optimizer"
+    },
+    {
+      "id": "q3",
+      "type": "fill-in-the-blank",
+      "prompt": "Adding ____ helps gradient descent roll smoothly past small bumps like a heavy ball.",
+      "acceptedAnswers": ["momentum"],
+      "caseSensitive": false,
+      "explanation": "Momentum accumulates past velocity to smooth updates.",
+      "topic": "Momentum"
+    }
+  ],
+  "exercise": {
+    "id": "dl-optimizer-01",
+    "task": "Write momentum_update(velocity, grad, beta=0.9) returning round(beta * velocity + (1 - beta) * grad, 4).",
+    "starterCode": "def momentum_update(velocity, grad, beta=0.9):\n    pass\n",
+    "tests": [
+      { "call": "momentum_update(0.0, 2.0, 0.9)", "expected": "0.2", "description": "Initial momentum step" },
+      { "call": "momentum_update(1.0, 2.0, 0.9)", "expected": "1.1", "description": "Blends past velocity and new gradient" }
+    ],
+    "hints": [
+      "Multiply velocity by beta.",
+      "Add (1 - beta) * grad.",
+      "return round(beta * velocity + (1 - beta) * grad, 4)"
+    ],
+    "solution": "def momentum_update(velocity, grad, beta=0.9):\n    return round(beta * velocity + (1 - beta) * grad, 4)"
+  },
+  "summary": [
+    "Optimizers turn gradients into weight updates.",
+    "SGD uses fast mini-batches, Momentum smooths motion, and Adam adapts step sizes per parameter."
+  ]
+}

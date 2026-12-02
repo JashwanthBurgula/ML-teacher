@@ -1,0 +1,84 @@
+{
+  "id": "linear-algebra-intuition",
+  "module": "python-and-math-for-ai",
+  "title": "Linear Algebra: Matrices & Transformations",
+  "estimatedMinutes": 6,
+  "prerequisites": ["pandas-tables"],
+  "scene": "matrices",
+  "steps": [
+    {
+      "text": "If a vector is a single row of numbers, a matrix is a whole grid of numbers—rows and columns together!",
+      "cue": "matrix",
+      "pauseMs": 500
+    },
+    {
+      "text": "A photo on your phone is just a matrix of pixel brightness numbers. A batch of 100 houses is a matrix of features.",
+      "cue": "examples",
+      "pauseMs": 600
+    },
+    {
+      "text": "Multiplying a vector by a matrix rotates, stretches, or mixes features—and that is exactly what one layer of a neural network does!",
+      "cue": "transform",
+      "pauseMs": 600
+    }
+  ],
+  "definition": "Linear algebra studies vectors and matrices—rectangular grids of numbers. Matrix multiplication lets AI models transform whole batches of features simultaneously in a single fast step.",
+  "example": "Think of a smoothie recipe book (a matrix): each row is a recipe blending fruit amounts (a vector) into flavor scores. Multiply your fruit basket by the recipe matrix and you score every smoothie at once.",
+  "keyTerms": [
+    {
+      "term": "Matrix",
+      "meaning": "A 2D rectangular grid of numbers organized into rows and columns."
+    },
+    {
+      "term": "Shape",
+      "meaning": "The dimensions of a matrix written as (rows, columns), like (3, 4)."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "If a matrix has 4 rows and 3 columns, what is its shape?",
+      "options": ["(4, 3)", "(3, 4)", "(12, 1)", "(7, 1)"],
+      "correctIndex": 0,
+      "explanation": "Matrix shape is always written (rows, columns).",
+      "topic": "Matrix shape"
+    },
+    {
+      "id": "q2",
+      "type": "true-false",
+      "prompt": "A grayscale digital image can be stored as a 2D matrix of pixel brightness values.",
+      "correctAnswer": true,
+      "explanation": "Each pixel's brightness sits at row y, column x in a 2D grid.",
+      "topic": "Images as matrices"
+    },
+    {
+      "id": "q3",
+      "type": "fill-in-the-blank",
+      "prompt": "A 2D rectangular grid of numbers is called a ____.",
+      "acceptedAnswers": ["matrix"],
+      "caseSensitive": false,
+      "explanation": "A 2D array of numbers is a matrix.",
+      "topic": "Matrix definition"
+    }
+  ],
+  "exercise": {
+    "id": "python-linalg-01",
+    "task": "Write matrix_shape(grid) returning a tuple (rows, cols) for a non-empty 2D list of lists grid.",
+    "starterCode": "def matrix_shape(grid):\n    pass\n",
+    "tests": [
+      { "call": "matrix_shape([[1, 2, 3], [4, 5, 6]])", "expected": "(2, 3)", "description": "2x3 matrix" },
+      { "call": "matrix_shape([[1], [2], [3], [4]])", "expected": "(4, 1)", "description": "4x1 column" }
+    ],
+    "hints": [
+      "Number of rows is len(grid).",
+      "Number of columns is len(grid[0]).",
+      "return (len(grid), len(grid[0]))"
+    ],
+    "solution": "def matrix_shape(grid):\n    return (len(grid), len(grid[0]))"
+  },
+  "summary": [
+    "Matrices organize batches of vectors or pixels into 2D grids.",
+    "Matrix shape is (rows, columns), and matrix multiplication powers AI layers."
+  ]
+}

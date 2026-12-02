@@ -1,0 +1,89 @@
+{
+  "id": "word-embeddings",
+  "module": "nlp-and-transformers",
+  "title": "Embeddings: Turning Meaning into Coordinates",
+  "estimatedMinutes": 6,
+  "prerequisites": ["tokens-and-tokenizers"],
+  "scene": "embeddings",
+  "steps": [
+    {
+      "text": "Token ID 412 for 'cat' and ID 908 for 'kitten' are just arbitrary numbers. How does AI know they mean similar things?",
+      "cue": "id-gap",
+      "pauseMs": 600
+    },
+    {
+      "text": "An Embedding gives every token a rich vector of coordinates on a meaning map!",
+      "cue": "meaning-map",
+      "pauseMs": 600
+    },
+    {
+      "text": "On that map, 'cat' and 'kitten' land right next to each other, while 'toaster' sits far away!",
+      "cue": "similarity",
+      "pauseMs": 600
+    }
+  ],
+  "definition": "An embedding is a dense vector of numbers learned by a neural network to capture the semantic meaning of a word, sentence, or image. Items with similar meanings sit close together in embedding space.",
+  "example": "Imagine organizing books in a giant library by topic instead of barcode number: cookbooks sit near baking blogs, while astronomy books sit far away near physics.",
+  "keyTerms": [
+    {
+      "term": "Embedding",
+      "meaning": "A learned coordinate vector that encodes semantic meaning so similar concepts have nearby vectors."
+    },
+    {
+      "term": "Cosine Similarity",
+      "meaning": "A score between -1 and 1 measuring how closely two vectors point in the same direction."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "If two sentences have almost identical meanings, what will be true of their embedding vectors?",
+      "options": [
+        "They will lie close together (high similarity)",
+        "They will have opposite signs",
+        "One will turn into an integer 0",
+        "They cannot be compared"
+      ],
+      "correctIndex": 0,
+      "explanation": "Embeddings map similar meanings to nearby coordinates.",
+      "topic": "Semantic proximity"
+    },
+    {
+      "id": "q2",
+      "type": "true-false",
+      "prompt": "Embeddings only work for single English words and cannot represent whole paragraphs.",
+      "correctAnswer": false,
+      "explanation": "Sentence and document embeddings power semantic search and RAG systems.",
+      "topic": "Sentence embeddings"
+    },
+    {
+      "id": "q3",
+      "type": "fill-in-the-blank",
+      "prompt": "A learned vector of coordinates capturing a word's meaning is called an ____.",
+      "acceptedAnswers": ["embedding"],
+      "caseSensitive": false,
+      "explanation": "Embeddings encode meaning as dense numeric vectors.",
+      "topic": "Embeddings"
+    }
+  ],
+  "exercise": {
+    "id": "nlp-embeddings-01",
+    "task": "Write manhattan_distance(v1, v2) returning the sum of abs(a - b) across matching coordinates of two vectors v1 and v2.",
+    "starterCode": "def manhattan_distance(v1, v2):\n    pass\n",
+    "tests": [
+      { "call": "manhattan_distance([1, 2], [1, 3])", "expected": "1", "description": "Very close vectors" },
+      { "call": "manhattan_distance([0, 0], [5, 4])", "expected": "9", "description": "Further apart vectors" }
+    ],
+    "hints": [
+      "Use zip(v1, v2) to pair coordinates.",
+      "Sum abs(a - b) for each pair.",
+      "return sum(abs(a - b) for a, b in zip(v1, v2))"
+    ],
+    "solution": "def manhattan_distance(v1, v2):\n    return sum(abs(a - b) for a, b in zip(v1, v2))"
+  },
+  "summary": [
+    "Embeddings turn words and sentences into meaning coordinates.",
+    "Nearby vectors share similar topics, enabling smart search and RAG."
+  ]
+}

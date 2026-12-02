@@ -1,0 +1,93 @@
+{
+  "id": "data-and-features",
+  "module": "foundations",
+  "title": "Data, Features, and Labels",
+  "estimatedMinutes": 5,
+  "prerequisites": ["how-machines-learn"],
+  "scene": "data-and-features",
+  "steps": [
+    {
+      "text": "Every smart AI model starts with good data. Think of a table like a spreadsheet!",
+      "cue": "table",
+      "pauseMs": 500
+    },
+    {
+      "text": "Each row is one example—for instance, one house or one email. The input clue columns are called Features.",
+      "cue": "features",
+      "pauseMs": 600
+    },
+    {
+      "text": "The answer column you want the AI to predict—like 'House Price' or 'Spam / Not Spam'—is called the Label.",
+      "cue": "labels",
+      "pauseMs": 600
+    },
+    {
+      "text": "Always remember: garbage in, garbage out. Clean, honest data beats fancy algorithms every time!",
+      "cue": "quality",
+      "pauseMs": 500
+    }
+  ],
+  "definition": "In machine learning datasets, features are the input clues used to make predictions, and labels are the target answers the model tries to learn. Clean, representative data is the single biggest driver of model quality.",
+  "example": "If a doctor diagnoses a fever, age and temperature are the features, and 'flu' or 'healthy' is the label.",
+  "keyTerms": [
+    {
+      "term": "Feature",
+      "meaning": "An input variable or clue given to a machine learning model."
+    },
+    {
+      "term": "Label (Target)",
+      "meaning": "The true answer the model is trained to predict."
+    },
+    {
+      "term": "Train / Test Split",
+      "meaning": "Keeping part of your data hidden during training so you can fairly grade the model afterward."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "In a dataset predicting exam scores from study hours and sleep hours, what is the Label?",
+      "options": ["Exam score", "Study hours", "Sleep hours", "Student name"],
+      "correctIndex": 0,
+      "explanation": "The label is the output target we want to predict (exam score).",
+      "topic": "Features vs Labels"
+    },
+    {
+      "id": "q2",
+      "type": "true-false",
+      "prompt": "We should test a model on the exact same examples it memorized during training to get an honest score.",
+      "correctAnswer": false,
+      "explanation": "Testing on unseen held-out data reveals whether the model truly learned instead of memorizing.",
+      "topic": "Train/Test Split"
+    },
+    {
+      "id": "q3",
+      "type": "fill-in-the-blank",
+      "prompt": "The input clues in a dataset are called ____.",
+      "acceptedAnswers": ["features", "feature"],
+      "caseSensitive": false,
+      "explanation": "Input columns used to make predictions are called features.",
+      "topic": "Features"
+    }
+  ],
+  "exercise": {
+    "id": "foundations-data-01",
+    "task": "Write split_count(total, train_ratio) returning a tuple (train_n, test_n) where train_n = int(total * train_ratio) and test_n = total - train_n.",
+    "starterCode": "def split_count(total, train_ratio):\n    pass\n",
+    "tests": [
+      { "call": "split_count(100, 0.8)", "expected": "(80, 20)", "description": "80/20 split of 100" },
+      { "call": "split_count(50, 0.7)", "expected": "(35, 15)", "description": "70/30 split of 50" }
+    ],
+    "hints": [
+      "Compute train_n = int(total * train_ratio).",
+      "Compute test_n = total - train_n.",
+      "Return (train_n, test_n)."
+    ],
+    "solution": "def split_count(total, train_ratio):\n    train_n = int(total * train_ratio)\n    return (train_n, total - train_n)"
+  },
+  "summary": [
+    "Features are input clues; Labels are target answers.",
+    "Always hold out a test split so you measure real learning, not memorization."
+  ]
+}

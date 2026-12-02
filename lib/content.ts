@@ -156,3 +156,36 @@ export function getAdjacentLessons(
     next: idx < ordered.length - 1 ? ordered[idx + 1] : null,
   };
 }
+
+export interface GlossaryEntry {
+  term: string;
+  meaning: string;
+  lessonId: string;
+  lessonTitle: string;
+  moduleId: string;
+  moduleTitle: string;
+}
+
+export function getAllGlossaryEntries(
+  contentRoot = getDefaultContentRoot()
+): GlossaryEntry[] {
+  const modules = loadAllModulesWithLessons(contentRoot);
+  const entries: GlossaryEntry[] = [];
+
+  for (const mod of modules) {
+    for (const lesson of mod.lessons) {
+      for (const kt of lesson.keyTerms) {
+        entries.push({
+          term: kt.term,
+          meaning: kt.meaning,
+          lessonId: lesson.id,
+          lessonTitle: lesson.title,
+          moduleId: mod.id,
+          moduleTitle: mod.title,
+        });
+      }
+    }
+  }
+
+  return entries.sort((a, b) => a.term.localeCompare(b.term));
+}

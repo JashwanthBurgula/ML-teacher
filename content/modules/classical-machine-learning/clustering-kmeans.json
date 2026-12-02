@@ -1,0 +1,89 @@
+{
+  "id": "clustering-kmeans",
+  "module": "classical-machine-learning",
+  "title": "Clustering with k-Means",
+  "estimatedMinutes": 6,
+  "prerequisites": ["knn-and-svm"],
+  "scene": "kmeans",
+  "steps": [
+    {
+      "text": "What if nobody labeled your data at all? You can still group similar items together using Clustering!",
+      "cue": "unlabeled",
+      "pauseMs": 500
+    },
+    {
+      "text": "k-Means starts by dropping k center flags (centroids) on the map.",
+      "cue": "centroids",
+      "pauseMs": 600
+    },
+    {
+      "text": "Every point joins its nearest flag. Then each flag moves to the middle of its group—and we repeat until the flags stop moving!",
+      "cue": "converge",
+      "pauseMs": 600
+    }
+  ],
+  "definition": "k-Means clustering is an unsupervised algorithm that partitions unlabeled data into k groups. It alternates between assigning each point to its nearest cluster center (centroid) and updating each centroid to the average of its assigned points.",
+  "example": "Imagine placing 3 coffee kiosks in a park: first drop them randomly, see which visitors walk to each kiosk, then move each kiosk to the center of its crowd so everyone walks less.",
+  "keyTerms": [
+    {
+      "term": "Clustering",
+      "meaning": "Grouping unlabeled items so points in the same cluster are more similar to each other than to other groups."
+    },
+    {
+      "term": "Centroid",
+      "meaning": "The average center point representing a cluster in k-Means."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "Does k-Means clustering require labeled answers during training?",
+      "options": [
+        "No, it is an unsupervised method",
+        "Yes, every point needs a target class",
+        "Only for text data",
+        "Only if k equals 1"
+      ],
+      "correctIndex": 0,
+      "explanation": "k-Means discovers natural clusters without ground-truth labels.",
+      "topic": "Unsupervised clustering"
+    },
+    {
+      "id": "q2",
+      "type": "fill-in-the-blank",
+      "prompt": "The center point of a cluster in k-Means is called a ____.",
+      "acceptedAnswers": ["centroid"],
+      "caseSensitive": false,
+      "explanation": "Each cluster is represented by its centroid (mean position).",
+      "topic": "Centroids"
+    },
+    {
+      "id": "q3",
+      "type": "true-false",
+      "prompt": "In k-Means, centroids move to the mean of their assigned points on each step.",
+      "correctAnswer": true,
+      "explanation": "Updating centroids to cluster means repeats until assignments stabilize.",
+      "topic": "k-Means updates"
+    }
+  ],
+  "exercise": {
+    "id": "ml-kmeans-01",
+    "task": "Write compute_centroid(points) taking a non-empty list of (x, y) tuples and returning (round(avg_x, 2), round(avg_y, 2)).",
+    "starterCode": "def compute_centroid(points):\n    pass\n",
+    "tests": [
+      { "call": "compute_centroid([(0, 0), (4, 6)])", "expected": "(2.0, 3.0)", "description": "Midpoint of two points" },
+      { "call": "compute_centroid([(1, 2), (2, 4), (3, 6)])", "expected": "(2.0, 4.0)", "description": "Centroid of 3 points" }
+    ],
+    "hints": [
+      "Sum all x coordinates and divide by len(points).",
+      "Sum all y coordinates and divide by len(points).",
+      "Return (round(avg_x, 2), round(avg_y, 2))."
+    ],
+    "solution": "def compute_centroid(points):\n    n = len(points)\n    avg_x = sum(p[0] for p in points) / n\n    avg_y = sum(p[1] for p in points) / n\n    return (round(avg_x, 2), round(avg_y, 2))"
+  },
+  "summary": [
+    "k-Means groups unlabeled data into k clusters.",
+    "It repeats two steps: assign points to nearest centroid, then recenter each centroid."
+  ]
+}

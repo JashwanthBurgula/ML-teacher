@@ -1,0 +1,88 @@
+{
+  "id": "python-basics",
+  "module": "python-and-math-for-ai",
+  "title": "Python Basics for AI",
+  "estimatedMinutes": 7,
+  "prerequisites": ["ai-vs-ml-vs-dl"],
+  "scene": "python-basics",
+  "steps": [
+    {
+      "text": "Python is the number-one language of AI because it reads almost like plain English!",
+      "cue": "why-python",
+      "pauseMs": 500
+    },
+    {
+      "text": "To hold numbers and words, we use lists and dictionaries. A list stores items in order; a dictionary pairs keys with values.",
+      "cue": "collections",
+      "pauseMs": 600
+    },
+    {
+      "text": "Loops and list comprehensions let us clean or score thousands of data items in just one readable line.",
+      "cue": "loops",
+      "pauseMs": 600
+    }
+  ],
+  "definition": "Python is a readable programming language favored in AI for its clean syntax and rich ecosystem. Lists, dictionaries, functions, and list comprehensions form the everyday toolkit for preparing data and calling AI models.",
+  "example": "A Python dictionary is like a real phone contact card: {'name': 'Mister B', 'score': 98} lets you look up 'score' by name instantly.",
+  "keyTerms": [
+    {
+      "term": "List",
+      "meaning": "An ordered, changeable Python collection written with square brackets, like [10, 20, 30]."
+    },
+    {
+      "term": "Dictionary",
+      "meaning": "A key-value lookup table written with curly braces, like {'cat': 0.9, 'dog': 0.1}."
+    },
+    {
+      "term": "List Comprehension",
+      "meaning": "A compact Python syntax for transforming every item in a list in one line."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "Which Python structure maps keys to values, like word counts?",
+      "options": ["Dictionary", "Integer", "Boolean", "Comment"],
+      "correctIndex": 0,
+      "explanation": "Dictionaries store key-value pairs for fast lookup.",
+      "topic": "Python dictionaries"
+    },
+    {
+      "id": "q2",
+      "type": "fill-in-the-blank",
+      "prompt": "In Python, [x * 2 for x in [1, 2, 3]] produces [2, 4, ____].",
+      "acceptedAnswers": ["6"],
+      "caseSensitive": false,
+      "explanation": "Multiplying 3 by 2 gives 6.",
+      "topic": "List comprehensions"
+    },
+    {
+      "id": "q3",
+      "type": "true-false",
+      "prompt": "Python uses indentation (spaces) to group code inside functions and loops.",
+      "correctAnswer": true,
+      "explanation": "Consistent indentation defines code blocks in Python.",
+      "topic": "Python syntax"
+    }
+  ],
+  "exercise": {
+    "id": "python-basics-01",
+    "task": "Write normalize_scores(scores) that divides each number in the list scores by max(scores) and returns a new list rounded to 2 decimal places.",
+    "starterCode": "def normalize_scores(scores):\n    pass\n",
+    "tests": [
+      { "call": "normalize_scores([50, 100])", "expected": "[0.5, 1.0]", "description": "Scales by max 100" },
+      { "call": "normalize_scores([2, 4, 8])", "expected": "[0.25, 0.5, 1.0]", "description": "Scales by max 8" }
+    ],
+    "hints": [
+      "Find top = max(scores).",
+      "Loop through s in scores and compute round(s / top, 2).",
+      "return [round(s / top, 2) for s in scores]"
+    ],
+    "solution": "def normalize_scores(scores):\n    top = max(scores)\n    return [round(s / top, 2) for s in scores]"
+  },
+  "summary": [
+    "Python lists hold ordered data; dictionaries store key-value pairs.",
+    "List comprehensions transform datasets cleanly in one line."
+  ]
+}

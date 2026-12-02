@@ -1,0 +1,84 @@
+{
+  "id": "pandas-tables",
+  "module": "python-and-math-for-ai",
+  "title": "Pandas and Clean Data",
+  "estimatedMinutes": 6,
+  "prerequisites": ["numpy-arrays"],
+  "scene": "pandas-tables",
+  "steps": [
+    {
+      "text": "Before training any model, you need to explore, filter, and fix messy tables. That is where Pandas shines!",
+      "cue": "dataframe",
+      "pauseMs": 500
+    },
+    {
+      "text": "A Pandas DataFrame is like Excel inside Python, with named columns and super-fast filtering.",
+      "cue": "filter",
+      "pauseMs": 500
+    },
+    {
+      "text": "Real data always has missing cells or typos. Dropping blanks or filling them with averages keeps your model healthy.",
+      "cue": "clean",
+      "pauseMs": 600
+    }
+  ],
+  "definition": "Pandas is a Python library for working with tabular data using DataFrames. It helps AI builders load CSV files, filter rows, fill missing values, and compute column summaries before training.",
+  "example": "Suppose a survey CSV has 500 rows, and 12 people left their age blank. With one Pandas command, you can fill those blanks with the median age instead of throwing away 12 useful rows.",
+  "keyTerms": [
+    {
+      "term": "DataFrame",
+      "meaning": "A 2D table of rows and named columns in Pandas."
+    },
+    {
+      "term": "Imputation",
+      "meaning": "Filling in missing values in a dataset using a smart default like the mean or median."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "What is the main table object in Pandas called?",
+      "options": ["DataFrame", "TensorFlow", "Tokenizer", "Compiler"],
+      "correctIndex": 0,
+      "explanation": "A DataFrame represents rows and labeled columns.",
+      "topic": "DataFrame"
+    },
+    {
+      "id": "q2",
+      "type": "true-false",
+      "prompt": "Replacing missing numbers with the column average is one form of imputation.",
+      "correctAnswer": true,
+      "explanation": "Imputation fills missing cells with a reasonable substitute like mean or median.",
+      "topic": "Imputation"
+    },
+    {
+      "id": "q3",
+      "type": "fill-in-the-blank",
+      "prompt": "Filling missing data cells instead of deleting the whole row is called ____.",
+      "acceptedAnswers": ["imputation"],
+      "caseSensitive": false,
+      "explanation": "Imputation fills missing values cleanly.",
+      "topic": "Missing data"
+    }
+  ],
+  "exercise": {
+    "id": "python-pandas-01",
+    "task": "Write fill_missing(values) that replaces every None in values with the rounded integer average of the non-None numbers.",
+    "starterCode": "def fill_missing(values):\n    pass\n",
+    "tests": [
+      { "call": "fill_missing([10, None, 20])", "expected": "[10, 15, 20]", "description": "Fills None with mean 15" },
+      { "call": "fill_missing([4, 6, None, 2])", "expected": "[4, 6, 4, 2]", "description": "Fills None with mean 4" }
+    ],
+    "hints": [
+      "Filter valid numbers: nums = [v for v in values if v is not None].",
+      "Compute avg = round(sum(nums) / len(nums)).",
+      "Return [avg if v is None else v for v in values]."
+    ],
+    "solution": "def fill_missing(values):\n    nums = [v for v in values if v is not None]\n    avg = round(sum(nums) / len(nums))\n    return [avg if v is None else v for v in values]"
+  },
+  "summary": [
+    "Pandas DataFrames make inspecting, filtering, and cleaning tables easy.",
+    "Handling missing values via imputation keeps datasets ready for training."
+  ]
+}

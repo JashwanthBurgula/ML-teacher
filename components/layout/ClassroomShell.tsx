@@ -4,18 +4,27 @@ import { Flame, GraduationCap, Menu, Sparkles, X } from "lucide-react";
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import { useProgress } from "@/components/progress/ProgressProvider";
+import {
+  GlobalSearch,
+  type SearchableLesson,
+  type SearchableTerm,
+} from "@/components/search/GlobalSearch";
 import { CourseSidebar, type SidebarModuleItem } from "./CourseSidebar";
 import { ThemeToggle } from "./ThemeToggle";
 
 interface ClassroomShellProps {
   modules: SidebarModuleItem[];
   totalAvailableLessons: number;
+  searchableLessons: SearchableLesson[];
+  searchableTerms: SearchableTerm[];
   children: ReactNode;
 }
 
 export function ClassroomShell({
   modules,
   totalAvailableLessons,
+  searchableLessons,
+  searchableTerms,
   children,
 }: ClassroomShellProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -91,6 +100,18 @@ export function ClassroomShell({
               <span className="text-ink-soft font-mono">
                 {overallPercent}%
               </span>
+            </Link>
+
+            <GlobalSearch
+              lessons={searchableLessons}
+              terms={searchableTerms}
+            />
+
+            <Link
+              href="/glossary"
+              className="hidden md:inline-flex rounded-lg border border-line px-3 py-2 text-sm font-medium text-ink hover:bg-muted"
+            >
+              Glossary
             </Link>
 
             <Link

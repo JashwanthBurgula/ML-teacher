@@ -1,0 +1,84 @@
+{
+  "id": "knn-and-svm",
+  "module": "classical-machine-learning",
+  "title": "k-NN & Support Vector Machines (SVM)",
+  "estimatedMinutes": 6,
+  "prerequisites": ["decision-trees-and-forests"],
+  "scene": "knn-svm",
+  "steps": [
+    {
+      "text": "Birds of a feather flock together! That is the whole secret behind k-Nearest Neighbors (k-NN).",
+      "cue": "neighbors",
+      "pauseMs": 500
+    },
+    {
+      "text": "To classify a mystery point, k-NN checks the k closest examples in memory and copies the majority label.",
+      "cue": "vote",
+      "pauseMs": 600
+    },
+    {
+      "text": "A Support Vector Machine (SVM) takes a different approach: it draws the boundary line with the widest possible safety margin between two groups!",
+      "cue": "svm-margin",
+      "pauseMs": 600
+    }
+  ],
+  "definition": "k-Nearest Neighbors (k-NN) classifies a new point by looking at its k closest labeled points. Support Vector Machines (SVM) find the separating boundary that leaves the widest margin between classes.",
+  "example": "Moving to a new neighborhood and guessing the favorite local soccer team by asking your 5 nearest neighbors is k-NN. Painting a highway lane divider as far as possible from both curbs is SVM.",
+  "keyTerms": [
+    {
+      "term": "k-NN (k-Nearest Neighbors)",
+      "meaning": "A simple algorithm that predicts based on the k closest data points in feature space."
+    },
+    {
+      "term": "Margin (SVM)",
+      "meaning": "The buffer distance between the separating boundary and the closest points of each class."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "What does an SVM try to maximize between two classes?",
+      "options": ["The margin (gap) around the boundary", "The training error", "The number of layers", "The file size"],
+      "correctIndex": 0,
+      "explanation": "SVMs maximize the margin to generalize cleanly to unseen points.",
+      "topic": "SVM margin"
+    },
+    {
+      "id": "q2",
+      "type": "true-false",
+      "prompt": "In k-NN, setting k=3 means the prediction checks the 3 closest training points.",
+      "correctAnswer": true,
+      "explanation": "k specifies how many nearest neighbors vote on the label.",
+      "topic": "k-NN k parameter"
+    },
+    {
+      "id": "q3",
+      "type": "fill-in-the-blank",
+      "prompt": "k-NN predicts a point's label using its k ____ neighbors.",
+      "acceptedAnswers": ["nearest", "closest"],
+      "caseSensitive": false,
+      "explanation": "k-NN stands for k-Nearest Neighbors.",
+      "topic": "k-NN"
+    }
+  ],
+  "exercise": {
+    "id": "ml-knn-01",
+    "task": "Write distance_1d(a, b) returning the absolute distance abs(a - b), and nearest_label(target, points) where points is a list of (pos, label) tuples, returning the label of the closest point.",
+    "starterCode": "def nearest_label(target, points):\n    pass\n",
+    "tests": [
+      { "call": "nearest_label(10, [(2, 'cold'), (9, 'warm'), (20, 'hot')])", "expected": "warm", "description": "9 is closest to 10" },
+      { "call": "nearest_label(1, [(0, 'A'), (5, 'B')])", "expected": "A", "description": "0 is closest to 1" }
+    ],
+    "hints": [
+      "Use min(points, key=lambda p: abs(p[0] - target)).",
+      "Return the label part [1] of that tuple.",
+      "return min(points, key=lambda p: abs(p[0] - target))[1]"
+    ],
+    "solution": "def nearest_label(target, points):\n    return min(points, key=lambda p: abs(p[0] - target))[1]"
+  },
+  "summary": [
+    "k-NN classifies by distance to the closest examples.",
+    "SVM finds the separating boundary with the widest safety margin."
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "id": "calculus-gradients",
+  "module": "python-and-math-for-ai",
+  "title": "Calculus Intuition & Gradient Descent",
+  "estimatedMinutes": 6,
+  "prerequisites": ["probability-and-statistics"],
+  "scene": "gradient-descent",
+  "steps": [
+    {
+      "text": "How does a neural network know whether to turn a weight UP or DOWN? It uses a gentle bit of calculus called a gradient!",
+      "cue": "hill",
+      "pauseMs": 500
+    },
+    {
+      "text": "Picture standing on a foggy mountain where height equals error. You want to walk down into the lowest valley.",
+      "cue": "foggy-hill",
+      "pauseMs": 600
+    },
+    {
+      "text": "You feel the slope under your shoes. That slope is the gradient! You take one small step downhill—that is Gradient Descent.",
+      "cue": "step-down",
+      "pauseMs": 600
+    },
+    {
+      "text": "The size of your step is called the Learning Rate. Too big and you overshoot the valley; too small and it takes forever!",
+      "cue": "learning-rate",
+      "pauseMs": 600
+    }
+  ],
+  "definition": "A gradient measures the slope of the error curve with respect to a weight. Gradient descent trains models by repeatedly stepping weights slightly opposite to the gradient until the error reaches a minimum.",
+  "example": "Imagine tuning a guitar string: pluck it, hear if the pitch is too high or too low (the gradient), and turn the peg a tiny amount (the learning rate) until the note is in tune.",
+  "keyTerms": [
+    {
+      "term": "Gradient",
+      "meaning": "The slope telling a model which direction increases error, so it knows to step the opposite way."
+    },
+    {
+      "term": "Learning Rate",
+      "meaning": "A small multiplier controlling how big a weight update step is during training."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "In gradient descent, if the learning rate is way too large, what happens?",
+      "options": [
+        "Updates can overshoot the minimum and bounce wildly",
+        "The model stops needing data",
+        "The code automatically compiles faster",
+        "Weights turn into strings"
+      ],
+      "correctIndex": 0,
+      "explanation": "Oversized steps leap across the valley and fail to settle at low error.",
+      "topic": "Learning rate"
+    },
+    {
+      "id": "q2",
+      "type": "fill-in-the-blank",
+      "prompt": "Stepping weights downhill along the slope of the error curve is called gradient ____.",
+      "acceptedAnswers": ["descent"],
+      "caseSensitive": false,
+      "explanation": "Gradient descent walks downhill toward lower loss.",
+      "topic": "Gradient descent"
+    },
+    {
+      "id": "q3",
+      "type": "true-false",
+      "prompt": "A gradient points in the direction of steepest increase, so we subtract a fraction of it to reduce error.",
+      "correctAnswer": true,
+      "explanation": "Subtracting learning_rate * gradient moves weights downhill.",
+      "topic": "Update rule"
+    }
+  ],
+  "exercise": {
+    "id": "python-calculus-01",
+    "task": "Write gradient_step(weight, gradient, lr) returning round(weight - lr * gradient, 4).",
+    "starterCode": "def gradient_step(weight, gradient, lr):\n    pass\n",
+    "tests": [
+      { "call": "gradient_step(5.0, 2.0, 0.1)", "expected": "4.8", "description": "Positive gradient reduces weight" },
+      { "call": "gradient_step(1.0, -4.0, 0.05)", "expected": "1.2", "description": "Negative gradient increases weight" }
+    ],
+    "hints": [
+      "Subtract lr * gradient from weight.",
+      "Wrap the result in round(..., 4).",
+      "return round(weight - lr * gradient, 4)"
+    ],
+    "solution": "def gradient_step(weight, gradient, lr):\n    return round(weight - lr * gradient, 4)"
+  },
+  "summary": [
+    "The gradient tells the model which way the error slopes.",
+    "Gradient descent subtracts learning_rate * gradient to walk smoothly to the lowest error."
+  ]
+}

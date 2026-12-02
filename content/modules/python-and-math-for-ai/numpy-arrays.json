@@ -1,0 +1,88 @@
+{
+  "id": "numpy-arrays",
+  "module": "python-and-math-for-ai",
+  "title": "NumPy and Vectors",
+  "estimatedMinutes": 6,
+  "prerequisites": ["python-basics"],
+  "scene": "numpy-vectors",
+  "steps": [
+    {
+      "text": "AI models do not read words or pictures directly—they turn everything into lists of numbers called vectors!",
+      "cue": "vectors",
+      "pauseMs": 500
+    },
+    {
+      "text": "NumPy is Python's fast math library. Instead of looping one number at a time, NumPy multiplies whole arrays in one shot.",
+      "cue": "vectorized",
+      "pauseMs": 600
+    },
+    {
+      "text": "One superstar operation is the dot product: multiply matching items in two vectors and add them up!",
+      "cue": "dot-product",
+      "pauseMs": 600
+    }
+  ],
+  "definition": "A vector is an ordered list of numbers representing data such as pixel brightness or word meaning. NumPy stores vectors as fast arrays and performs element-wise math and dot products without slow Python loops.",
+  "example": "Your grocery basket [2 apples, 3 bananas] dotted with prices [1.5, 0.5] gives 2*1.5 + 3*0.5 = $4.50. Every neural network layer runs millions of dot products just like that!",
+  "keyTerms": [
+    {
+      "term": "Vector",
+      "meaning": "A 1D list of numbers representing a point or feature set in math and AI."
+    },
+    {
+      "term": "Dot Product",
+      "meaning": "Multiplying two equal-length vectors element by element and summing the results."
+    },
+    {
+      "term": "Vectorization",
+      "meaning": "Running math across an entire array at once instead of using a slow loop."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "What is the dot product of [2, 3] and [4, 1]?",
+      "options": ["11", "9", "24", "7"],
+      "correctIndex": 0,
+      "explanation": "(2 * 4) + (3 * 1) = 8 + 3 = 11.",
+      "topic": "Dot product math"
+    },
+    {
+      "id": "q2",
+      "type": "true-false",
+      "prompt": "Vectorized operations in NumPy are usually much faster than pure Python for-loops on large arrays.",
+      "correctAnswer": true,
+      "explanation": "NumPy executes array math in optimized compiled C loops under the hood.",
+      "topic": "Vectorization speed"
+    },
+    {
+      "id": "q3",
+      "type": "fill-in-the-blank",
+      "prompt": "In AI, an ordered list of numbers representing features is called a ____.",
+      "acceptedAnswers": ["vector"],
+      "caseSensitive": false,
+      "explanation": "A 1D list of numbers is a vector.",
+      "topic": "Vectors"
+    }
+  ],
+  "exercise": {
+    "id": "python-numpy-01",
+    "task": "Write dot_product(a, b) that returns the sum of a[i] * b[i] for two equal-length lists a and b.",
+    "starterCode": "def dot_product(a, b):\n    pass\n",
+    "tests": [
+      { "call": "dot_product([2, 3], [4, 1])", "expected": "11", "description": "Simple 2D dot product" },
+      { "call": "dot_product([1, 0, 2], [5, 9, 3])", "expected": "11", "description": "3D dot product" }
+    ],
+    "hints": [
+      "Pair elements using zip(a, b).",
+      "Multiply each pair x * y.",
+      "return sum(x * y for x, y in zip(a, b))"
+    ],
+    "solution": "def dot_product(a, b):\n    return sum(x * y for x, y in zip(a, b))"
+  },
+  "summary": [
+    "Vectors turn real-world clues into lists of numbers.",
+    "The dot product multiplies matching pairs and sums them—the core math of AI layers."
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "id": "classification-basics",
+  "module": "classical-machine-learning",
+  "title": "Classification & Logistic Regression",
+  "estimatedMinutes": 6,
+  "prerequisites": ["linear-regression"],
+  "scene": "classification",
+  "steps": [
+    {
+      "text": "Linear Regression predicts a number like price. What if you want a category—like Spam or Not Spam?",
+      "cue": "categories",
+      "pauseMs": 500
+    },
+    {
+      "text": "That task is called Classification! To turn a line score into a probability from 0 to 1, we pass it through a smooth S-shaped curve called Sigmoid.",
+      "cue": "sigmoid",
+      "pauseMs": 600
+    },
+    {
+      "text": "If the probability is at least 0.5, the model predicts Positive (1); otherwise Negative (0). Simple and fast!",
+      "cue": "threshold",
+      "pauseMs": 600
+    }
+  ],
+  "definition": "Classification predicts which discrete category an example belongs to. Logistic Regression applies a sigmoid curve to a linear score to output a probability between 0 and 1, then compares it against a threshold.",
+  "example": "Think of a smoke detector checking smoke density. Instead of reporting 'smoke = 3.7', it turns that reading into a 0-to-1 risk probability and sounds the alarm once it crosses 0.5.",
+  "keyTerms": [
+    {
+      "term": "Classification",
+      "meaning": "Predicting a category label (such as spam vs safe, or cat vs dog) rather than a continuous number."
+    },
+    {
+      "term": "Sigmoid",
+      "meaning": "An S-shaped math function that squashes any real number cleanly between 0 and 1."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "What output range does the sigmoid function produce?",
+      "options": ["Between 0 and 1", "Between -100 and 100", "Only integers", "Negative numbers only"],
+      "correctIndex": 0,
+      "explanation": "Sigmoid squashes any input score into a valid (0, 1) probability.",
+      "topic": "Sigmoid range"
+    },
+    {
+      "id": "q2",
+      "type": "true-false",
+      "prompt": "Despite its name, Logistic Regression is used for classification rather than predicting continuous prices.",
+      "correctAnswer": true,
+      "explanation": "Logistic Regression outputs class probabilities for classification tasks.",
+      "topic": "Logistic Regression"
+    },
+    {
+      "id": "q3",
+      "type": "fill-in-the-blank",
+      "prompt": "Predicting whether an email is Spam or Not Spam is an example of ____.",
+      "acceptedAnswers": ["classification"],
+      "caseSensitive": false,
+      "explanation": "Sorting inputs into discrete categories is classification.",
+      "topic": "Classification"
+    }
+  ],
+  "exercise": {
+    "id": "ml-classification-01",
+    "task": "Write classify_prob(prob, threshold=0.5) returning 1 if prob >= threshold else 0.",
+    "starterCode": "def classify_prob(prob, threshold=0.5):\n    pass\n",
+    "tests": [
+      { "call": "classify_prob(0.82)", "expected": "1", "description": "Above default 0.5" },
+      { "call": "classify_prob(0.5)", "expected": "1", "description": "At boundary 0.5" },
+      { "call": "classify_prob(0.3)", "expected": "0", "description": "Below 0.5" }
+    ],
+    "hints": [
+      "Compare prob >= threshold.",
+      "Return 1 when true, 0 when false.",
+      "return 1 if prob >= threshold else 0"
+    ],
+    "solution": "def classify_prob(prob, threshold=0.5):\n    return 1 if prob >= threshold else 0"
+  },
+  "summary": [
+    "Classification assigns inputs to discrete categories.",
+    "Logistic Regression uses sigmoid probabilities and a threshold to decide classes."
+  ]
+}

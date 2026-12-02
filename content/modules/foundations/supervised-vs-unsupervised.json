@@ -1,0 +1,95 @@
+{
+  "id": "supervised-vs-unsupervised",
+  "module": "foundations",
+  "title": "Supervised, Unsupervised & Reinforcement Learning",
+  "estimatedMinutes": 6,
+  "prerequisites": ["data-and-features"],
+  "scene": "learning-paradigms",
+  "steps": [
+    {
+      "text": "Machines learn in three main styles, just like people do!",
+      "cue": "three-styles",
+      "pauseMs": 500
+    },
+    {
+      "text": "Supervised Learning uses flashcards with answers written on the back—every training example has a known label.",
+      "cue": "supervised",
+      "pauseMs": 600
+    },
+    {
+      "text": "Unsupervised Learning has no answer key. The computer groups similar items together on its own, like sorting laundry by color.",
+      "cue": "unsupervised",
+      "pauseMs": 600
+    },
+    {
+      "text": "Reinforcement Learning learns by trial, error, and rewards—just like training a puppy with treats or beating a video game!",
+      "cue": "reinforcement",
+      "pauseMs": 600
+    }
+  ],
+  "definition": "Supervised learning trains on labeled examples, unsupervised learning discovers hidden groupings in unlabeled data, and reinforcement learning learns actions by maximizing rewards through trial and error.",
+  "example": "Flashcards with answers are Supervised Learning. Sorting a mixed jar of buttons into piles by shape without instructions is Unsupervised Learning. Riding a bicycle by balancing and avoiding falls is Reinforcement Learning.",
+  "keyTerms": [
+    {
+      "term": "Supervised Learning",
+      "meaning": "Learning from input-output pairs where the right answer (label) is provided."
+    },
+    {
+      "term": "Unsupervised Learning",
+      "meaning": "Finding patterns or clusters in data that has no labels."
+    },
+    {
+      "term": "Reinforcement Learning",
+      "meaning": "Learning which actions to take in an environment by receiving positive or negative rewards."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "Grouping shoppers by buying habits without any pre-existing labels is an example of:",
+      "options": ["Unsupervised Learning", "Supervised Learning", "Reinforcement Learning", "Spellchecking"],
+      "correctIndex": 0,
+      "explanation": "Discovering natural groups in unlabeled data is unsupervised clustering.",
+      "topic": "Unsupervised Learning"
+    },
+    {
+      "id": "q2",
+      "type": "single-choice",
+      "prompt": "Training a robot arm by giving +1 point when it grabs a block and 0 when it drops it is:",
+      "options": ["Reinforcement Learning", "Supervised Learning", "Unsupervised Learning", "Linear Regression"],
+      "correctIndex": 0,
+      "explanation": "Learning through trial, error, and reward signals is Reinforcement Learning.",
+      "topic": "Reinforcement Learning"
+    },
+    {
+      "id": "q3",
+      "type": "true-false",
+      "prompt": "Supervised learning requires labeled training examples.",
+      "correctAnswer": true,
+      "explanation": "Supervised learning relies on known ground-truth labels during training.",
+      "topic": "Supervised Learning"
+    }
+  ],
+  "exercise": {
+    "id": "foundations-paradigms-01",
+    "task": "Write pick_paradigm(has_labels, uses_rewards) returning 'Reinforcement' if uses_rewards is True, 'Supervised' if has_labels is True, else 'Unsupervised'.",
+    "starterCode": "def pick_paradigm(has_labels, uses_rewards):\n    pass\n",
+    "tests": [
+      { "call": "pick_paradigm(False, True)", "expected": "Reinforcement", "description": "Reward-driven learning" },
+      { "call": "pick_paradigm(True, False)", "expected": "Supervised", "description": "Labeled data" },
+      { "call": "pick_paradigm(False, False)", "expected": "Unsupervised", "description": "Unlabeled data" }
+    ],
+    "hints": [
+      "Check uses_rewards first.",
+      "Then check has_labels.",
+      "Return 'Unsupervised' when both are False."
+    ],
+    "solution": "def pick_paradigm(has_labels, uses_rewards):\n    if uses_rewards:\n        return \"Reinforcement\"\n    if has_labels:\n        return \"Supervised\"\n    return \"Unsupervised\""
+  },
+  "summary": [
+    "Supervised Learning: labeled flashcards.",
+    "Unsupervised Learning: finding hidden groups without labels.",
+    "Reinforcement Learning: learning from rewards and trial-and-error."
+  ]
+}

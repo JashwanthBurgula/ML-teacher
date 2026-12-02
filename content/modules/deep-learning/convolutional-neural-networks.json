@@ -1,0 +1,94 @@
+{
+  "id": "convolutional-neural-networks",
+  "module": "deep-learning",
+  "title": "Convolutional Neural Networks (CNNs)",
+  "estimatedMinutes": 7,
+  "prerequisites": ["optimizers-sgd-adam"],
+  "scene": "cnn",
+  "steps": [
+    {
+      "text": "A regular neural network treats every pixel independently. Move a cat 5 pixels to the right and it gets confused!",
+      "cue": "pixel-problem",
+      "pauseMs": 600
+    },
+    {
+      "text": "A Convolutional Neural Network (CNN) slides a tiny magnifying glass called a Filter (or Kernel) across the whole image.",
+      "cue": "sliding-filter",
+      "pauseMs": 600
+    },
+    {
+      "text": "Early filters detect simple edges and corners anywhere in the photo. Deeper layers combine them into wheels, eyes, or whiskers!",
+      "cue": "feature-maps",
+      "pauseMs": 600
+    },
+    {
+      "text": "Pooling layers then shrink the grid slightly so the network focuses on what is in the picture, not exact pixel coordinates.",
+      "cue": "pooling",
+      "pauseMs": 500
+    }
+  ],
+  "definition": "A Convolutional Neural Network (CNN) is a deep learning architecture built for images and grids. It slides small shared filters across the input to detect local patterns like edges and textures regardless of where they appear.",
+  "example": "Imagine checking a crowd photo for sunglasses using a small stencil that slides row by row. You do not need a separate stencil for every spot in the stadium—one small filter detects sunglasses anywhere.",
+  "keyTerms": [
+    {
+      "term": "Convolution (Filter / Kernel)",
+      "meaning": "A small grid of weights slid across an image to compute local pattern scores."
+    },
+    {
+      "term": "Max Pooling",
+      "meaning": "Shrinking a feature grid by keeping only the strongest signal inside each small patch."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "Why do CNNs share the same small filter across an entire image?",
+      "options": [
+        "So a pattern like an edge or eye can be detected anywhere with far fewer weights",
+        "Because images only have 3 pixels",
+        "To prevent reading colors",
+        "To sort text alphabetically"
+      ],
+      "correctIndex": 0,
+      "explanation": "Weight sharing detects patterns regardless of position while keeping parameter count small.",
+      "topic": "Weight sharing in CNNs"
+    },
+    {
+      "id": "q2",
+      "type": "fill-in-the-blank",
+      "prompt": "Keeping the largest value in each small patch to shrink a feature map is called max ____.",
+      "acceptedAnswers": ["pooling"],
+      "caseSensitive": false,
+      "explanation": "Max pooling downsamples feature maps while preserving the strongest activations.",
+      "topic": "Pooling"
+    },
+    {
+      "id": "q3",
+      "type": "true-false",
+      "prompt": "Early CNN layers learn low-level features like edges, while deeper layers combine them into objects.",
+      "correctAnswer": true,
+      "explanation": "CNNs build hierarchical visual representations from edges to shapes to objects.",
+      "topic": "Hierarchical features"
+    }
+  ],
+  "exercise": {
+    "id": "dl-cnn-01",
+    "task": "Write max_pool_1d(values) that splits an even-length list values into pairs and returns the max of each pair.",
+    "starterCode": "def max_pool_1d(values):\n    pass\n",
+    "tests": [
+      { "call": "max_pool_1d([1, 5, 3, 2])", "expected": "[5, 3]", "description": "Pools [1,5] and [3,2]" },
+      { "call": "max_pool_1d([8, 4, 0, 9, 2, 7])", "expected": "[8, 9, 7]", "description": "Pools 3 pairs" }
+    ],
+    "hints": [
+      "Step i through range(0, len(values), 2).",
+      "Take max(values[i], values[i + 1]).",
+      "return [max(values[i], values[i + 1]) for i in range(0, len(values), 2)]"
+    ],
+    "solution": "def max_pool_1d(values):\n    return [max(values[i], values[i + 1]) for i in range(0, len(values), 2)]"
+  },
+  "summary": [
+    "CNNs slide small filters across images to spot patterns anywhere.",
+    "Pooling shrinks feature maps while keeping the strongest signals."
+  ]
+}

@@ -17,14 +17,13 @@ describe("curriculum and lesson content validation", () => {
     expect(modules).toHaveLength(12);
 
     const lessons = getAllLessons();
-    expect(lessons.map((l) => l.id)).toEqual([
-      "ai-vs-ml-vs-dl",
-      "linear-regression",
-      "neural-networks",
-      "how-llms-work",
-      "rag-basics",
-      "ai-agents",
-    ]);
+    expect(lessons.length).toBe(38);
+    expect(lessons[0]?.id).toBe("ai-vs-ml-vs-dl");
+    expect(lessons.some((l) => l.id === "linear-regression")).toBe(true);
+    expect(lessons.some((l) => l.id === "neural-networks")).toBe(true);
+    expect(lessons.some((l) => l.id === "how-llms-work")).toBe(true);
+    expect(lessons.some((l) => l.id === "rag-basics")).toBe(true);
+    expect(lessons.some((l) => l.id === "ai-agents")).toBe(true);
   });
 
   it("retrieves lessons by module and slug and computes adjacent navigation", () => {
@@ -33,12 +32,12 @@ describe("curriculum and lesson content validation", () => {
     expect(lesson?.title).toBe("Linear Regression");
 
     const adj = getAdjacentLessons("linear-regression");
-    expect(adj.previous?.id).toBe("ai-vs-ml-vs-dl");
-    expect(adj.next?.id).toBe("neural-networks");
+    expect(adj.previous?.id).toBe("calculus-gradients");
+    expect(adj.next?.id).toBe("classification-basics");
 
     const firstAdj = getAdjacentLessons("ai-vs-ml-vs-dl");
     expect(firstAdj.previous).toBeNull();
-    expect(firstAdj.next?.id).toBe("linear-regression");
+    expect(firstAdj.next?.id).toBe("history-of-ai");
   });
 
   it("rejects an invalid lesson schema with clear Zod field messages", () => {
