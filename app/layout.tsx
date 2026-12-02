@@ -1,0 +1,66 @@
+import type { Metadata } from "next";
+import "@fontsource-variable/bricolage-grotesque";
+import "@fontsource/atkinson-hyperlegible/400.css";
+import "@fontsource/atkinson-hyperlegible/700.css";
+import "@fontsource-variable/jetbrains-mono";
+import { ClassroomShell } from "@/components/layout/ClassroomShell";
+import type { SidebarModuleItem } from "@/components/layout/CourseSidebar";
+import { loadAllModulesWithLessons } from "@/lib/content";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  title: "MR.B’s AI Academy — Learn AI from First Principles to Agents",
+  description:
+    "Interactive AI lessons taught in plain English by MR.B, with animated diagrams, quizzes, and hands-on Python in your browser.",
+};
+
+const themeInitScript = `
+(function() {
+  try {
+    var saved = localStorage.getItem('mrb-theme');
+    var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    if (saved === 'dark' || (!saved && prefersDark)) {
+      document.documentElement.classList.add('dark');
+    }
+  } catch (e) {}
+})();
+`;
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  const modules = loadAllModulesWithLessons();
+  const sidebarModules: SidebarModuleItem[] = modules.map((mod) => ({
+    id: mod.id,
+    order: mod.order,
+    title: mod.title,
+    comingSoon: mod.comingSoon,
+    plannedLessonsCount: mod.plannedLessonsCount,
+    lessons: mod.lessons.map((lesson) => ({
+      id: lesson.id,
+      title: lesson.title,
+      estimatedMinutes: lesson.estimatedMinutes,
+    })),
+  }));
+  const totalAvailableLessons = sidebarModules.reduce(
+    (sum, mod) => sum + mod.lessons.length,
+    0
+  );
+
+  return (
+    <html
+      lang="en"
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
+      <body className="antialiased">
+        <ClassroomShell
+          modules={sidebarModules}
+          totalAvailableLessons={totalAvailableLessons}
+        >
+          {children}
+        </ClassroomShell>
+      </body>
+    </html>
+  );
+}

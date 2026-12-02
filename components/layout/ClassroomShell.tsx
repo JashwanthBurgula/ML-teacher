@@ -1,0 +1,113 @@
+"use client";
+
+import { GraduationCap, Menu, X } from "lucide-react";
+import Link from "next/link";
+import { useState, type ReactNode } from "react";
+import { CourseSidebar, type SidebarModuleItem } from "./CourseSidebar";
+import { ThemeToggle } from "./ThemeToggle";
+
+interface ClassroomShellProps {
+  modules: SidebarModuleItem[];
+  totalAvailableLessons: number;
+  children: ReactNode;
+}
+
+export function ClassroomShell({
+  modules,
+  totalAvailableLessons,
+  children,
+}: ClassroomShellProps) {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  return (
+    <div className="min-h-screen flex flex-col bg-page text-ink">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-board focus:px-4 focus:py-2 focus:text-chalk"
+      >
+        Skip to main content
+      </a>
+
+      <header className="sticky top-0 z-30 border-b border-line bg-surface/95 backdrop-blur">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-course-drawer"
+              aria-label={mobileMenuOpen ? "Close course map" : "Open course map"}
+              className="inline-flex items-center justify-center rounded-lg border border-line bg-surface p-2 text-ink hover:bg-muted lg:hidden"
+            >
+              {mobileMenuOpen ? (
+                <X className="h-5 w-5" aria-hidden="true" />
+              ) : (
+                <Menu className="h-5 w-5" aria-hidden="true" />
+              )}
+            </button>
+
+            <Link
+              href="/"
+              className="flex items-center gap-2.5 text-ink hover:opacity-90"
+            >
+              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-board text-chalk-yellow border-2 border-[#8a5a32]">
+                <GraduationCap className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <span className="flex flex-col">
+                <span className="font-heading text-base font-bold leading-tight sm:text-lg">
+                  MR.B’s AI Academy
+                </span>
+                <span className="text-xs text-ink-soft hidden sm:block">
+                  From first principles to Agentic AI
+                </span>
+              </span>
+            </Link>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <div
+              className="hidden sm:flex items-center gap-2 rounded-full border border-line bg-muted px-3 py-1 text-xs font-medium text-ink-soft"
+              aria-label="Course availability"
+            >
+              <span className="h-2 w-2 rounded-full bg-teal" aria-hidden="true" />
+              <span>{totalAvailableLessons} lessons ready</span>
+            </div>
+
+            <Link
+              href="/map"
+              className="hidden md:inline-flex rounded-lg border border-line px-3 py-2 text-sm font-medium text-ink hover:bg-muted"
+            >
+              Course Map
+            </Link>
+
+            <ThemeToggle />
+          </div>
+        </div>
+      </header>
+
+      {mobileMenuOpen ? (
+        <div
+          id="mobile-course-drawer"
+          className="fixed inset-0 top-[61px] z-40 overflow-y-auto bg-surface p-5 lg:hidden"
+        >
+          <CourseSidebar
+            modules={modules}
+            onNavigate={() => setMobileMenuOpen(false)}
+          />
+        </div>
+      ) : null}
+
+      <div className="mx-auto flex w-full max-w-7xl flex-1 gap-8 px-4 py-6 sm:px-6 lg:py-8">
+        <aside className="hidden w-72 shrink-0 lg:block">
+          <div className="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto rounded-xl border border-line bg-surface p-4">
+            <CourseSidebar modules={modules} />
+          </div>
+        </aside>
+
+        <main id="main-content" className="min-w-0 flex-1">
+          {children}
+        </main>
+      </div>
+    </div>
+  );
+}
