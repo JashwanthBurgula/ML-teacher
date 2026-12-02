@@ -1,0 +1,140 @@
+{
+  "id": "ai-vs-ml-vs-dl",
+  "module": "foundations",
+  "title": "AI vs Machine Learning vs Deep Learning",
+  "estimatedMinutes": 6,
+  "prerequisites": [],
+  "scene": "ai-vs-ml-vs-dl",
+  "steps": [
+    {
+      "text": "Welcome to class! People often use AI, Machine Learning, and Deep Learning as if they mean the same thing. They do not.",
+      "cue": "intro-circles",
+      "pauseMs": 600
+    },
+    {
+      "text": "Picture three nested circles, like Russian dolls. Artificial Intelligence is the biggest circle on the outside.",
+      "cue": "outer-ai",
+      "pauseMs": 700
+    },
+    {
+      "text": "AI simply means any computer program that does a task we normally think requires human smarts—like playing chess or sorting emails.",
+      "cue": "ai-examples",
+      "pauseMs": 600
+    },
+    {
+      "text": "Inside AI sits Machine Learning. Instead of a human writing every single rule, the computer learns patterns from past examples.",
+      "cue": "middle-ml",
+      "pauseMs": 700
+    },
+    {
+      "text": "And inside Machine Learning sits Deep Learning. It uses layered networks inspired by the brain to learn tricky things like faces and speech.",
+      "cue": "inner-dl",
+      "pauseMs": 700
+    },
+    {
+      "text": "So remember: every Deep Learning system is Machine Learning, and every Machine Learning system is AI—but not the other way around!",
+      "cue": "all-nested",
+      "pauseMs": 500
+    }
+  ],
+  "definition": "Artificial Intelligence (AI) is the broad goal of making computers act smart. Machine Learning (ML) is a part of AI where computers learn rules from data instead of fixed instructions. Deep Learning (DL) is a part of ML that uses multi-layered neural networks to learn complex patterns.",
+  "example": "Think of a spam filter. Old-school AI used hand-written rules like 'block any email containing FREE PRIZE'. Machine Learning looks at thousands of spam and real emails and learns the clues by itself. Deep Learning goes even further, reading whole sentences and spotting subtle scams or fake images.",
+  "keyTerms": [
+    {
+      "term": "Artificial Intelligence (AI)",
+      "meaning": "Any computer system designed to perform tasks that usually require human intelligence, whether by fixed rules or learning."
+    },
+    {
+      "term": "Machine Learning (ML)",
+      "meaning": "A branch of AI where algorithms improve automatically by finding patterns in training data."
+    },
+    {
+      "term": "Deep Learning (DL)",
+      "meaning": "A specialized type of Machine Learning that stacks many layers of artificial neurons to learn from raw data like photos, audio, and text."
+    },
+    {
+      "term": "Rule-Based System",
+      "meaning": "Software that follows explicit if-then rules written by a human programmer rather than learning from examples."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "Which statement correctly describes how AI, Machine Learning, and Deep Learning fit together?",
+      "options": [
+        "Deep Learning is inside Machine Learning, which is inside AI.",
+        "AI is inside Machine Learning, which is inside Deep Learning.",
+        "They are three completely separate fields with no overlap.",
+        "Machine Learning only works without AI."
+      ],
+      "correctIndex": 0,
+      "explanation": "AI is the largest umbrella, Machine Learning is a subset of AI, and Deep Learning is a subset of Machine Learning.",
+      "topic": "Nested relationship of AI, ML, and DL"
+    },
+    {
+      "id": "q2",
+      "type": "true-false",
+      "prompt": "A thermostat that follows the fixed rule 'turn on heat if temperature < 20°C' is an example of Deep Learning.",
+      "correctAnswer": false,
+      "explanation": "A fixed if-then rule does not learn from data or use layered neural networks, so it is not Deep Learning.",
+      "topic": "Rule-based systems vs Deep Learning"
+    },
+    {
+      "id": "q3",
+      "type": "multiple-choice",
+      "prompt": "Which of these belong to Machine Learning? (Pick all that apply.)",
+      "options": [
+        "A spam filter trained on 50,000 labeled emails",
+        "A calculator multiplying two numbers with a fixed formula",
+        "A Deep Learning model recognizing cats in photos",
+        "A house-price predictor trained on past home sales"
+      ],
+      "correctIndices": [0, 2, 3],
+      "explanation": "All three learn patterns from data—including Deep Learning, which is a subset of Machine Learning.",
+      "topic": "What counts as Machine Learning"
+    },
+    {
+      "id": "q4",
+      "type": "fill-in-the-blank",
+      "prompt": "Instead of writing every if-then rule by hand, Machine Learning finds patterns in ____.",
+      "acceptedAnswers": ["data", "examples", "training data"],
+      "caseSensitive": false,
+      "explanation": "Machine Learning discovers rules automatically by studying data (past examples).",
+      "topic": "How Machine Learning works"
+    }
+  ],
+  "exercise": {
+    "id": "foundations-ai-vs-ml-vs-dl-01",
+    "task": "Write a function classify_system(learns_from_data, uses_deep_layers) that returns 'Deep Learning' if both are True, 'Machine Learning' if only learns_from_data is True, and 'Rule-Based AI' otherwise.",
+    "starterCode": "def classify_system(learns_from_data, uses_deep_layers):\n    # Return 'Deep Learning', 'Machine Learning', or 'Rule-Based AI'\n    pass\n",
+    "tests": [
+      {
+        "call": "classify_system(True, True)",
+        "expected": "Deep Learning",
+        "description": "Learns from data with deep layers"
+      },
+      {
+        "call": "classify_system(True, False)",
+        "expected": "Machine Learning",
+        "description": "Learns from data without deep layers"
+      },
+      {
+        "call": "classify_system(False, False)",
+        "expected": "Rule-Based AI",
+        "description": "Follows hand-written rules"
+      }
+    ],
+    "hints": [
+      "Start by checking if learns_from_data is False.",
+      "If learns_from_data is True, check uses_deep_layers to decide between Deep Learning and Machine Learning.",
+      "Use if/elif/else and return the exact strings: 'Deep Learning', 'Machine Learning', or 'Rule-Based AI'."
+    ],
+    "solution": "def classify_system(learns_from_data, uses_deep_layers):\n    if not learns_from_data:\n        return \"Rule-Based AI\"\n    if uses_deep_layers:\n        return \"Deep Learning\"\n    return \"Machine Learning\""
+  },
+  "summary": [
+    "AI is the big umbrella for any smart computer behavior.",
+    "Machine Learning is AI that learns patterns from data instead of hand-written rules.",
+    "Deep Learning is Machine Learning powered by multi-layered neural networks."
+  ]
+}

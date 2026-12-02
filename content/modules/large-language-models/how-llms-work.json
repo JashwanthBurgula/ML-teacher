@@ -1,0 +1,130 @@
+{
+  "id": "how-llms-work",
+  "module": "large-language-models",
+  "title": "How Large Language Models (LLMs) Work",
+  "estimatedMinutes": 7,
+  "prerequisites": ["neural-networks"],
+  "scene": "how-llms-work",
+  "steps": [
+    {
+      "text": "When you chat with an AI like Claude or ChatGPT, it feels like it is thinking up whole essays. Behind the scenes, its core job is surprisingly simple!",
+      "cue": "prompt-in",
+      "pauseMs": 600
+    },
+    {
+      "text": "First, the model chops your sentence into small word pieces called tokens.",
+      "cue": "tokenize",
+      "pauseMs": 600
+    },
+    {
+      "text": "Next, a giant neural network called a Transformer looks at all those tokens together using Attention to understand context.",
+      "cue": "attention-links",
+      "pauseMs": 700
+    },
+    {
+      "text": "Then it predicts probabilities for what token should come next. 'The cat sat on the...' -> 'mat' (72%), 'sofa' (18%), 'moon' (1%).",
+      "cue": "next-token-bars",
+      "pauseMs": 700
+    },
+    {
+      "text": "It picks one token, glues it onto the end, and repeats the loop word by word until the answer is done!",
+      "cue": "autoregressive-loop",
+      "pauseMs": 600
+    }
+  ],
+  "definition": "A Large Language Model (LLM) is a massive neural network trained on huge amounts of text to predict the next token in a sequence. By repeating next-token prediction one piece at a time while attending to earlier context, it generates fluent answers, code, and summaries.",
+  "example": "Think of phone keyboard autocomplete, upgraded a million times. If you type 'Happy birthday to...', your phone suggests 'you'. An LLM does that same trick, except it reads pages of context and remembers grammar, facts, and coding patterns.",
+  "keyTerms": [
+    {
+      "term": "Token",
+      "meaning": "A chunk of text (a whole word, part of a word, or punctuation) that an LLM reads and writes as a single unit."
+    },
+    {
+      "term": "Next-Token Prediction",
+      "meaning": "The core task of an LLM: guessing which token most likely follows the text seen so far."
+    },
+    {
+      "term": "Attention",
+      "meaning": "A mechanism that lets the model weigh which earlier words matter most to the current word."
+    },
+    {
+      "term": "Temperature",
+      "meaning": "A setting that controls how adventurous or predictable the model is when picking from top next-token probabilities."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "What is the fundamental prediction task an LLM performs at each step?",
+      "options": [
+        "Predicting the next token given the previous tokens",
+        "Searching a live database of every webpage on Earth",
+        "Compiling Python into machine code",
+        "Drawing pixels one row at a time"
+      ],
+      "correctIndex": 0,
+      "explanation": "LLMs generate text sequentially by predicting the probability of the next token.",
+      "topic": "Next-token prediction"
+    },
+    {
+      "id": "q2",
+      "type": "true-false",
+      "prompt": "An LLM generates an entire 500-word reply all in one single step without looking at the words it just wrote.",
+      "correctAnswer": false,
+      "explanation": "It generates one token at a time and feeds each new token back in as context for the next step.",
+      "topic": "Autoregressive generation"
+    },
+    {
+      "id": "q3",
+      "type": "fill-in-the-blank",
+      "prompt": "Before reading text, an LLM splits sentences into small pieces called ____.",
+      "acceptedAnswers": ["tokens"],
+      "caseSensitive": false,
+      "explanation": "Text is split into tokens (words or subword pieces) before entering the model.",
+      "topic": "Tokenization"
+    },
+    {
+      "id": "q4",
+      "type": "single-choice",
+      "prompt": "What does setting Temperature close to 0 do?",
+      "options": [
+        "Makes outputs more focused and predictable by favoring the highest-probability tokens",
+        "Makes outputs completely random",
+        "Doubles the length of the prompt",
+        "Turns off tokenization"
+      ],
+      "correctIndex": 0,
+      "explanation": "Low temperature sharpens the distribution so the most likely tokens win consistently.",
+      "topic": "Temperature and sampling"
+    }
+  ],
+  "exercise": {
+    "id": "llm-how-llms-work-01",
+    "task": "Write pick_next_token(probs) that takes a dictionary mapping token strings to probabilities and returns the token with the highest probability.",
+    "starterCode": "def pick_next_token(probs):\n    # Return the key in probs with the largest value\n    pass\n",
+    "tests": [
+      {
+        "call": "pick_next_token({'mat': 0.72, 'sofa': 0.18, 'moon': 0.10})",
+        "expected": "mat",
+        "description": "Picks highest probability token"
+      },
+      {
+        "call": "pick_next_token({'hello': 0.4, 'hi': 0.6})",
+        "expected": "hi",
+        "description": "Picks second key when larger"
+      }
+    ],
+    "hints": [
+      "You can loop over probs.items() to track the best token and best score.",
+      "Or use Python's built-in max(probs, key=probs.get).",
+      "return max(probs, key=probs.get)"
+    ],
+    "solution": "def pick_next_token(probs):\n    return max(probs, key=probs.get)"
+  },
+  "summary": [
+    "LLMs split text into pieces called tokens.",
+    "Using Attention, they weigh context and predict probability scores for the next token.",
+    "Repeating next-token prediction one piece at a time creates complete sentences and code."
+  ]
+}

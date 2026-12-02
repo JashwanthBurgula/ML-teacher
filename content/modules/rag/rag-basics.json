@@ -1,0 +1,130 @@
+{
+  "id": "rag-basics",
+  "module": "rag",
+  "title": "RAG: Retrieval-Augmented Generation",
+  "estimatedMinutes": 7,
+  "prerequisites": ["how-llms-work"],
+  "scene": "rag-basics",
+  "steps": [
+    {
+      "text": "LLMs know a lot about the public internet, but they have never seen your company handbook or your class notes.",
+      "cue": "llm-blindspot",
+      "pauseMs": 600
+    },
+    {
+      "text": "And if you ask an LLM something it does not know, it might guess confidently—a mistake called a hallucination.",
+      "cue": "hallucination-warning",
+      "pauseMs": 700
+    },
+    {
+      "text": "RAG stands for Retrieval-Augmented Generation. Think of it like an open-book exam for the AI!",
+      "cue": "open-book",
+      "pauseMs": 600
+    },
+    {
+      "text": "Step 1 (Retrieve): When you ask a question, a search engine finds the most relevant paragraphs from your private documents.",
+      "cue": "retrieve-chunks",
+      "pauseMs": 700
+    },
+    {
+      "text": "Step 2 (Generate): We paste those paragraphs into the prompt along with your question, so the LLM writes a grounded, accurate answer.",
+      "cue": "grounded-answer",
+      "pauseMs": 600
+    }
+  ],
+  "definition": "Retrieval-Augmented Generation (RAG) is a technique that connects an LLM to external documents at question time. First a retriever fetches matching text chunks from your knowledge base, and then the LLM reads those chunks to generate a grounded answer.",
+  "example": "Imagine asking a librarian about a town's new parking rules. Even a brilliant librarian cannot answer from memory if the rules changed yesterday. Instead, they pull the latest town binder, read page 4, and give you the exact answer—plus point to the page.",
+  "keyTerms": [
+    {
+      "term": "RAG",
+      "meaning": "Retrieval-Augmented Generation: fetching relevant facts first and feeding them into an LLM prompt."
+    },
+    {
+      "term": "Hallucination",
+      "meaning": "When an AI makes up plausible-sounding facts that are false or unsupported."
+    },
+    {
+      "term": "Chunk",
+      "meaning": "A small, searchable piece of a larger document (often a few paragraphs) stored in a retrieval index."
+    },
+    {
+      "term": "Grounding",
+      "meaning": "Anchoring an AI's response in verified source text so it sticks to real facts."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "What problem does RAG primarily solve?",
+      "options": [
+        "Giving an LLM up-to-date or private facts without retraining the whole model",
+        "Making the monitor brighter",
+        "Replacing Python with HTML",
+        "Compressing JPEG photos"
+      ],
+      "correctIndex": 0,
+      "explanation": "RAG supplies fresh or private context at prompt time so the LLM does not have to rely only on training memory.",
+      "topic": "Why we use RAG"
+    },
+    {
+      "id": "q2",
+      "type": "true-false",
+      "prompt": "In a RAG pipeline, generation happens before retrieval.",
+      "correctAnswer": false,
+      "explanation": "Retrieval comes first: you fetch relevant chunks, then pass them to the LLM to generate the answer.",
+      "topic": "Order of RAG steps"
+    },
+    {
+      "id": "q3",
+      "type": "multiple-choice",
+      "prompt": "Which benefits come from using RAG? (Pick all that apply.)",
+      "options": [
+        "Fewer hallucinations on company-specific questions",
+        "Answers can cite source passages",
+        "Documents can be updated without retraining the LLM",
+        "The model never needs any prompt at all"
+      ],
+      "correctIndices": [0, 1, 2],
+      "explanation": "RAG improves accuracy, enables citations, and lets you swap or update documents immediately.",
+      "topic": "Benefits of RAG"
+    },
+    {
+      "id": "q4",
+      "type": "fill-in-the-blank",
+      "prompt": "Long documents are split into smaller searchable pieces called ____.",
+      "acceptedAnswers": ["chunks", "chunk"],
+      "caseSensitive": false,
+      "explanation": "Documents are split into chunks so only the most relevant snippets go into the LLM prompt.",
+      "topic": "Document chunking"
+    }
+  ],
+  "exercise": {
+    "id": "rag-basics-01",
+    "task": "Write retrieve_best_doc(query, docs) that returns the document string from docs sharing the most lowercase words with query.",
+    "starterCode": "def retrieve_best_doc(query, docs):\n    # Return the doc with the highest number of overlapping lowercase words\n    pass\n",
+    "tests": [
+      {
+        "call": "retrieve_best_doc('parking permit hours', ['cafeteria menu serves soup', 'parking permit hours are 8am to 6pm', 'library closes at 9pm'])",
+        "expected": "parking permit hours are 8am to 6pm",
+        "description": "Matches document with overlapping query words"
+      },
+      {
+        "call": "retrieve_best_doc('reset password', ['click settings to reset your password', 'team lunch is Friday'])",
+        "expected": "click settings to reset your password",
+        "description": "Finds password instructions"
+      }
+    ],
+    "hints": [
+      "Split query.lower().split() into a set of words.",
+      "For each doc in docs, count how many query words appear in set(doc.lower().split()).",
+      "Use max(docs, key=lambda d: len(set(query.lower().split()) & set(d.lower().split())))."
+    ],
+    "solution": "def retrieve_best_doc(query, docs):\n    q_words = set(query.lower().split())\n    return max(docs, key=lambda d: len(q_words & set(d.lower().split())))"
+  },
+  "summary": [
+    "RAG gives an LLM an open-book reference by retrieving matching chunks before answering.",
+    "It reduces hallucinations on private or fast-changing information.",
+    "You can update your documents anytime without retraining the model."
+  ]
+}

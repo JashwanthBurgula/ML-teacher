@@ -1,0 +1,130 @@
+{
+  "id": "linear-regression",
+  "module": "classical-machine-learning",
+  "title": "Linear Regression",
+  "estimatedMinutes": 7,
+  "prerequisites": ["ai-vs-ml-vs-dl"],
+  "scene": "linear-regression",
+  "steps": [
+    {
+      "text": "Suppose you want to guess the price of a house just by looking at its size in square feet.",
+      "cue": "scatter-points",
+      "pauseMs": 600
+    },
+    {
+      "text": "Each dot on our chalkboard is a house that already sold. Bigger houses usually cost more.",
+      "cue": "highlight-dots",
+      "pauseMs": 600
+    },
+    {
+      "text": "Linear Regression draws one straight line right through the middle of those dots to capture the trend.",
+      "cue": "draw-line",
+      "pauseMs": 700
+    },
+    {
+      "text": "That line has just two numbers: a weight (the slope, how much each square foot adds) and a bias (the starting price).",
+      "cue": "show-equation",
+      "pauseMs": 700
+    },
+    {
+      "text": "At first the line might be wrong. The model measures the gaps between the dots and the line, and nudges the slope until the gaps are tiny!",
+      "cue": "fit-error",
+      "pauseMs": 600
+    }
+  ],
+  "definition": "Linear Regression is a simple Machine Learning method that predicts a number by fitting a straight line to past data. It multiplies each input feature by a learned weight and adds a starting offset called the bias.",
+  "example": "Imagine a lemonade stand. On a 20°C day you sell 30 cups, and on a 30°C day you sell 50 cups. Linear Regression draws a line through those points so when tomorrow's forecast says 25°C, you can read off the line and prepare about 40 cups.",
+  "keyTerms": [
+    {
+      "term": "Feature (x)",
+      "meaning": "An input clue given to the model, such as a house's size or tomorrow's temperature."
+    },
+    {
+      "term": "Weight (w)",
+      "meaning": "A number showing how strongly a feature pushes the prediction up or down (the slope of the line)."
+    },
+    {
+      "term": "Bias (b)",
+      "meaning": "The baseline starting value added to the prediction even when the input feature is zero."
+    },
+    {
+      "term": "Loss (Error)",
+      "meaning": "A score measuring how far the model's line is from the real data points."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "What kind of output does Linear Regression predict?",
+      "options": [
+        "A continuous number, like a price or temperature",
+        "A yes/no category only",
+        "A list of English paragraphs",
+        "A random image"
+      ],
+      "correctIndex": 0,
+      "explanation": "Regression models predict continuous numerical values along a line.",
+      "topic": "Purpose of Linear Regression"
+    },
+    {
+      "id": "q2",
+      "type": "fill-in-the-blank",
+      "prompt": "In the line formula y = w * x + b, the letter w stands for ____.",
+      "acceptedAnswers": ["weight", "slope"],
+      "caseSensitive": false,
+      "explanation": "w is the weight (also known as the slope of the line).",
+      "topic": "Equation y = w*x + b"
+    },
+    {
+      "id": "q3",
+      "type": "true-false",
+      "prompt": "During training, Linear Regression adjusts weight and bias to make the prediction error smaller.",
+      "correctAnswer": true,
+      "explanation": "Training finds the weight and bias that minimize the distance between the line and the real data points.",
+      "topic": "How the line fits data"
+    },
+    {
+      "id": "q4",
+      "type": "single-choice",
+      "prompt": "If w = 10, x = 5, and b = 2, what does y = w * x + b predict?",
+      "options": ["52", "17", "25", "70"],
+      "correctIndex": 0,
+      "explanation": "10 * 5 + 2 equals 52.",
+      "topic": "Computing a linear prediction"
+    }
+  ],
+  "exercise": {
+    "id": "ml-linear-regression-01",
+    "task": "Write predict(x, w, b) that returns w*x + b.",
+    "starterCode": "def predict(x, w, b):\n    pass\n",
+    "tests": [
+      {
+        "call": "predict(50, 40000, 500000)",
+        "expected": "2500000",
+        "description": "House price prediction example"
+      },
+      {
+        "call": "predict(0, 3, 7)",
+        "expected": "7",
+        "description": "Zero input returns bias"
+      },
+      {
+        "call": "predict(10, 5, 2)",
+        "expected": "52",
+        "description": "Standard positive inputs"
+      }
+    ],
+    "hints": [
+      "Think about the line equation.",
+      "Multiply w by x.",
+      "return w * x + b"
+    ],
+    "solution": "def predict(x, w, b):\n    return w * x + b"
+  },
+  "summary": [
+    "Linear Regression fits a straight line y = w * x + b through data points.",
+    "The weight w sets the slope, and the bias b sets the starting point.",
+    "Learning means nudging w and b until the prediction errors are as small as possible."
+  ]
+}

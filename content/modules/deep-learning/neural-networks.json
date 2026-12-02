@@ -1,0 +1,135 @@
+{
+  "id": "neural-networks",
+  "module": "deep-learning",
+  "title": "Neural Networks",
+  "estimatedMinutes": 8,
+  "prerequisites": ["linear-regression"],
+  "scene": "neural-networks",
+  "steps": [
+    {
+      "text": "One straight line works great for simple trends. But how can a computer tell a cat photo from a dog photo? One line is not enough!",
+      "cue": "problem-complex",
+      "pauseMs": 600
+    },
+    {
+      "text": "A Neural Network solves this by connecting many tiny decision-makers called neurons into layers.",
+      "cue": "show-layers",
+      "pauseMs": 700
+    },
+    {
+      "text": "Each neuron takes a few numbers in, multiplies them by weights, adds a bias, and uses an activation rule to decide whether to fire.",
+      "cue": "single-neuron",
+      "pauseMs": 700
+    },
+    {
+      "text": "Early layers spot simple shapes like edges and corners. Middle layers combine edges into ears and noses.",
+      "cue": "hidden-layers",
+      "pauseMs": 700
+    },
+    {
+      "text": "Finally, the output layer puts all those clues together and says: 94% chance this is a cat!",
+      "cue": "output-prediction",
+      "pauseMs": 600
+    }
+  ],
+  "definition": "A Neural Network is a machine learning model made of interconnected nodes (artificial neurons) arranged in layers. Each layer transforms its inputs slightly so that, together, the network can recognize complex patterns like faces, voices, and text.",
+  "example": "Imagine a bakery quality team. One inspector checks crust color, another checks smell, and a third checks texture. They pass their scores to a head baker who makes the final call: 'Fresh loaf' or 'Needs more time'. A neural network works like that team passing signals forward.",
+  "keyTerms": [
+    {
+      "term": "Artificial Neuron",
+      "meaning": "A small math unit that combines weighted inputs, adds a bias, and applies an activation function."
+    },
+    {
+      "term": "Hidden Layer",
+      "meaning": "Any layer of neurons between the input and the final output that extracts intermediate patterns."
+    },
+    {
+      "term": "Activation Function",
+      "meaning": "A simple rule (like turning negatives into zero) that lets neural networks learn curved, non-linear patterns."
+    },
+    {
+      "term": "Forward Pass",
+      "meaning": "Sending input data step by step from the input layer through hidden layers to the output prediction."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "Why do neural networks use multiple layers instead of one straight line?",
+      "options": [
+        "Layers let the network build simple features into complex concepts",
+        "Layers make the code longer so computers feel busy",
+        "Layers remove the need for any training data",
+        "Layers only work for adding two integers"
+      ],
+      "correctIndex": 0,
+      "explanation": "Each layer learns progressively richer patterns—from raw edges to ears, eyes, and full objects.",
+      "topic": "Purpose of layers"
+    },
+    {
+      "id": "q2",
+      "type": "true-false",
+      "prompt": "Without an activation function, stacking linear layers is still just equivalent to a single straight line.",
+      "correctAnswer": true,
+      "explanation": "Linear operations stacked together stay linear; activation functions add the non-linearity needed for complex shapes.",
+      "topic": "Activation functions"
+    },
+    {
+      "id": "q3",
+      "type": "multiple-choice",
+      "prompt": "What are the three standard layer groups in a basic neural network?",
+      "options": [
+        "Input layer",
+        "Hidden layer(s)",
+        "Output layer",
+        "Compiler layer"
+      ],
+      "correctIndices": [0, 1, 2],
+      "explanation": "Data enters the input layer, passes through hidden layers, and exits at the output layer.",
+      "topic": "Network structure"
+    },
+    {
+      "id": "q4",
+      "type": "fill-in-the-blank",
+      "prompt": "Sending an input from the start of a network to its final prediction is called a ____ pass.",
+      "acceptedAnswers": ["forward"],
+      "caseSensitive": false,
+      "explanation": "Moving from inputs through hidden layers to the output is the forward pass.",
+      "topic": "Forward pass"
+    }
+  ],
+  "exercise": {
+    "id": "dl-neural-networks-01",
+    "task": "Write neuron_step(x1, x2, w1, w2, bias) that computes score = x1*w1 + x2*w2 + bias, and returns 1 if score > 0 else 0.",
+    "starterCode": "def neuron_step(x1, x2, w1, w2, bias):\n    # Compute weighted sum + bias, then return 1 if > 0 else 0\n    pass\n",
+    "tests": [
+      {
+        "call": "neuron_step(1, 1, 0.5, 0.5, -0.2)",
+        "expected": "1",
+        "description": "Positive total activates neuron"
+      },
+      {
+        "call": "neuron_step(1, 0, 0.5, 0.5, -0.8)",
+        "expected": "0",
+        "description": "Negative total stays off"
+      },
+      {
+        "call": "neuron_step(0, 0, 2, 3, 0)",
+        "expected": "0",
+        "description": "Zero boundary returns 0"
+      }
+    ],
+    "hints": [
+      "First calculate total = x1 * w1 + x2 * w2 + bias.",
+      "Compare total > 0 with an if statement.",
+      "Return 1 when total > 0, otherwise return 0."
+    ],
+    "solution": "def neuron_step(x1, x2, w1, w2, bias):\n    total = x1 * w1 + x2 * w2 + bias\n    return 1 if total > 0 else 0"
+  },
+  "summary": [
+    "Neural networks connect many simple artificial neurons across input, hidden, and output layers.",
+    "Each neuron computes a weighted sum plus bias, then applies an activation rule.",
+    "Layering lets networks detect simple clues first and combine them into smart predictions."
+  ]
+}

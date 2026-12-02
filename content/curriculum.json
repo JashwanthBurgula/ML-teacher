@@ -1,0 +1,112 @@
+{
+  "modules": [
+    {
+      "id": "foundations",
+      "order": 1,
+      "title": "Foundations",
+      "description": "Understand AI, Machine Learning, Deep Learning, history, types of AI, and how machines learn from data.",
+      "comingSoon": false,
+      "plannedLessonsCount": 6,
+      "lessonIds": ["ai-vs-ml-vs-dl"]
+    },
+    {
+      "id": "python-and-math-for-ai",
+      "order": 2,
+      "title": "Python and Math for AI",
+      "description": "Build practical intuition for Python, NumPy, Pandas, vectors, probability, and calculus.",
+      "comingSoon": true,
+      "plannedLessonsCount": 8,
+      "lessonIds": []
+    },
+    {
+      "id": "classical-machine-learning",
+      "order": 3,
+      "title": "Classical Machine Learning",
+      "description": "Predict numbers and categories with regression, trees, clustering, and solid evaluation.",
+      "comingSoon": false,
+      "plannedLessonsCount": 10,
+      "lessonIds": ["linear-regression"]
+    },
+    {
+      "id": "deep-learning",
+      "order": 4,
+      "title": "Deep Learning",
+      "description": "See how layers of simple artificial neurons learn patterns in images, sound, and text.",
+      "comingSoon": false,
+      "plannedLessonsCount": 7,
+      "lessonIds": ["neural-networks"]
+    },
+    {
+      "id": "nlp-and-transformers",
+      "order": 5,
+      "title": "Natural Language Processing & Transformers",
+      "description": "Learn how computers break text into tokens, measure meaning with embeddings, and use attention.",
+      "comingSoon": true,
+      "plannedLessonsCount": 6,
+      "lessonIds": []
+    },
+    {
+      "id": "large-language-models",
+      "order": 6,
+      "title": "Large Language Models",
+      "description": "Discover how LLMs predict the next token, follow instructions, and stay safe and reliable.",
+      "comingSoon": false,
+      "plannedLessonsCount": 6,
+      "lessonIds": ["how-llms-work"]
+    },
+    {
+      "id": "generative-ai",
+      "order": 7,
+      "title": "Generative AI",
+      "description": "Explore text, image, audio, and video generation including diffusion models.",
+      "comingSoon": true,
+      "plannedLessonsCount": 6,
+      "lessonIds": []
+    },
+    {
+      "id": "rag",
+      "order": 8,
+      "title": "RAG (Retrieval-Augmented Generation)",
+      "description": "Give an AI access to your own documents using embeddings, vector search, and grounding.",
+      "comingSoon": false,
+      "plannedLessonsCount": 6,
+      "lessonIds": ["rag-basics"]
+    },
+    {
+      "id": "agentic-ai",
+      "order": 9,
+      "title": "Agentic AI",
+      "description": "Build AI systems that plan steps, call tools, remember context, and act safely.",
+      "comingSoon": false,
+      "plannedLessonsCount": 6,
+      "lessonIds": ["ai-agents"]
+    },
+    {
+      "id": "mlops-and-deployment",
+      "order": 10,
+      "title": "MLOps and Deployment",
+      "description": "Ship AI models to production with monitoring, serving, and cost controls.",
+      "comingSoon": true,
+      "plannedLessonsCount": 6,
+      "lessonIds": []
+    },
+    {
+      "id": "responsible-ai",
+      "order": 11,
+      "title": "Responsible AI",
+      "description": "Spot bias, protect privacy, design guardrails, and navigate AI safety rules.",
+      "comingSoon": true,
+      "plannedLessonsCount": 6,
+      "lessonIds": []
+    },
+    {
+      "id": "capstone-projects",
+      "order": 12,
+      "title": "Capstone Projects",
+      "description": "Combine everything you learned into an end-to-end chatbot, RAG app, and AI agent.",
+      "comingSoon": true,
+      "plannedLessonsCount": 6,
+      "lessonIds": []
+    }
+  ]
+}

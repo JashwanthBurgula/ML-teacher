@@ -1,0 +1,135 @@
+{
+  "id": "ai-agents",
+  "module": "agentic-ai",
+  "title": "AI Agents",
+  "estimatedMinutes": 8,
+  "prerequisites": ["how-llms-work", "rag-basics"],
+  "scene": "ai-agents",
+  "steps": [
+    {
+      "text": "A normal chatbot waits for a prompt, writes one reply, and stops. An AI Agent can actually get things done step by step!",
+      "cue": "chatbot-vs-agent",
+      "pauseMs": 600
+    },
+    {
+      "text": "Give an LLM a goal, a memory, and a toolbox—like a calculator, web search, or calendar—and it becomes an agent.",
+      "cue": "agent-toolbox",
+      "pauseMs": 700
+    },
+    {
+      "text": "Agents work in a loop: Think about what to do next, Act by calling a tool, and Observe the tool's result.",
+      "cue": "think-act-observe",
+      "pauseMs": 700
+    },
+    {
+      "text": "If a tool returns an error or missing info, the agent adjusts its plan and tries another step until the goal is reached.",
+      "cue": "loop-adjust",
+      "pauseMs": 600
+    },
+    {
+      "text": "Because agents take real actions, good builders always add guardrails—like asking a human before sending emails or spending money.",
+      "cue": "guardrails",
+      "pauseMs": 600
+    }
+  ],
+  "definition": "An AI Agent is an LLM-powered system that can plan steps, use external tools, remember context, and check results in a loop to finish a multi-step goal. Instead of answering once and stopping, it thinks, acts, and observes until the job is done.",
+  "example": "Ask a plain chatbot 'Book me a sunny train trip under $100' and it can only write travel tips. An AI Agent checks the weather tool, searches ticket prices, filters under $100, and prepares the booking for your final approval.",
+  "keyTerms": [
+    {
+      "term": "Tool Use (Function Calling)",
+      "meaning": "Allowing an LLM to request external actions—like running math, querying an API, or reading a file."
+    },
+    {
+      "term": "Think-Act-Observe Loop",
+      "meaning": "The repeating cycle where an agent plans a step, runs a tool, and reads the outcome before deciding what comes next."
+    },
+    {
+      "term": "Memory",
+      "meaning": "Information an agent keeps across steps or sessions, such as past tool results or user preferences."
+    },
+    {
+      "term": "Guardrails",
+      "meaning": "Safety checks, permissions, or human-approval steps that stop an agent from taking risky actions."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "type": "single-choice",
+      "prompt": "What turns a standard single-reply LLM into an AI Agent?",
+      "options": [
+        "Giving it a goal, tools to act with, and a loop to observe results",
+        "Using a larger font size",
+        "Removing all system prompts",
+        "Only asking yes/no questions"
+      ],
+      "correctIndex": 0,
+      "explanation": "Agents combine reasoning with tools, memory, and an iterative think-act-observe loop.",
+      "topic": "What makes an AI Agent"
+    },
+    {
+      "id": "q2",
+      "type": "fill-in-the-blank",
+      "prompt": "The classic agent loop has three repeating phases: Think, Act, and ____.",
+      "acceptedAnswers": ["observe"],
+      "caseSensitive": false,
+      "explanation": "After thinking and acting with a tool, the agent observes the result to plan its next move.",
+      "topic": "Agent loop"
+    },
+    {
+      "id": "q3",
+      "type": "true-false",
+      "prompt": "AI agents should run irreversible actions like deleting files or transferring money without any guardrails.",
+      "correctAnswer": false,
+      "explanation": "Guardrails and human confirmation are essential before high-impact or irreversible tool actions.",
+      "topic": "Agent guardrails"
+    },
+    {
+      "id": "q4",
+      "type": "multiple-choice",
+      "prompt": "Which of these can serve as tools for an AI Agent? (Pick all that apply.)",
+      "options": [
+        "A calculator",
+        "A weather API",
+        "A document search index",
+        "A database query helper"
+      ],
+      "correctIndices": [0, 1, 2, 3],
+      "explanation": "Any structured function or API that lets the agent fetch information or perform work can be a tool.",
+      "topic": "Agent tools"
+    }
+  ],
+  "exercise": {
+    "id": "agentic-ai-agents-01",
+    "task": "Write route_tool(request) that returns 'calculator' if 'calculate' or '%' or '*' is in request.lower(), 'search' if 'weather' or 'news' is in request.lower(), otherwise 'direct_answer'.",
+    "starterCode": "def route_tool(request):\n    # Decide which tool the agent should pick\n    pass\n",
+    "tests": [
+      {
+        "call": "route_tool('Please calculate 15 * 4')",
+        "expected": "calculator",
+        "description": "Math query routes to calculator"
+      },
+      {
+        "call": "route_tool('What is the weather in Tokyo?')",
+        "expected": "search",
+        "description": "Live info query routes to search"
+      },
+      {
+        "call": "route_tool('Explain what a token is')",
+        "expected": "direct_answer",
+        "description": "Concept question uses direct answer"
+      }
+    ],
+    "hints": [
+      "Convert request to lowercase first: text = request.lower().",
+      "Check if 'calculate' in text or '%' in text or '*' in text.",
+      "Then check 'weather' in text or 'news' in text; else return 'direct_answer'."
+    ],
+    "solution": "def route_tool(request):\n    text = request.lower()\n    if \"calculate\" in text or \"%\" in text or \"*\" in text:\n        return \"calculator\"\n    if \"weather\" in text or \"news\" in text:\n        return \"search\"\n    return \"direct_answer\""
+  },
+  "summary": [
+    "AI Agents extend LLMs with tools, memory, and planning.",
+    "They run a Think-Act-Observe loop until the task is complete.",
+    "Guardrails keep autonomous actions safe and predictable."
+  ]
+}
