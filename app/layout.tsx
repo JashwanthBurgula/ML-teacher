@@ -3,15 +3,17 @@ import "@fontsource-variable/bricolage-grotesque";
 import "@fontsource/atkinson-hyperlegible/400.css";
 import "@fontsource/atkinson-hyperlegible/700.css";
 import "@fontsource-variable/jetbrains-mono";
+import "@fontsource/caveat/600.css";
+import "@fontsource/fraunces/600.css";
 import { ClassroomShell } from "@/components/layout/ClassroomShell";
 import type { SidebarModuleItem } from "@/components/layout/CourseSidebar";
 import { loadAllModulesWithLessons } from "@/lib/content";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "MR.B’s AI Academy — Learn AI from First Principles to Agents",
+  title: "Mister B’s AI Academy (MR.B) — Learn AI from First Principles to Agents",
   description:
-    "Interactive AI lessons taught in plain English by MR.B, with animated diagrams, quizzes, and hands-on Python in your browser.",
+    "Interactive AI lessons taught in plain English by Mister B (MR.B), with animated chalkboard scenes, quizzes, and real Python in your browser.",
 };
 
 const themeInitScript = `

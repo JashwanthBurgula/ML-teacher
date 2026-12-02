@@ -55,10 +55,10 @@ export function ClassroomShell({
               </span>
               <span className="flex flex-col">
                 <span className="font-heading text-base font-bold leading-tight sm:text-lg">
-                  MR.B’s AI Academy
+                  Mister B’s AI Academy
                 </span>
                 <span className="text-xs text-ink-soft hidden sm:block">
-                  From first principles to Agentic AI
+                  Learn AI with MR.B • First principles to Agents
                 </span>
               </span>
             </Link>
