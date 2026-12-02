@@ -1,8 +1,9 @@
 "use client";
 
-import { BookOpen, CheckCircle2, Clock, Lock } from "lucide-react";
+import { BookOpen, CheckCircle2, Circle, Clock, Lock } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useProgress } from "@/components/progress/ProgressProvider";
 
 export interface SidebarLessonItem {
   id: string;
@@ -26,6 +27,7 @@ interface CourseSidebarProps {
 
 export function CourseSidebar({ modules, onNavigate }: CourseSidebarProps) {
   const pathname = usePathname();
+  const { progress } = useProgress();
 
   return (
     <nav aria-label="Course map" className="flex flex-col gap-5">
@@ -43,13 +45,17 @@ export function CourseSidebar({ modules, onNavigate }: CourseSidebarProps) {
           onClick={onNavigate}
           className="text-xs font-medium text-ink-soft hover:text-ink hover:underline"
         >
-          Progress
+          Dashboard
         </Link>
       </div>
 
       <ol className="flex flex-col gap-4">
         {modules.map((mod) => {
           const hasLessons = mod.lessons.length > 0;
+          const completedInModule = mod.lessons.filter(
+            (l) => progress.lessons[l.id]?.status === "completed"
+          ).length;
+
           return (
             <li key={mod.id} className="flex flex-col gap-1.5">
               <div className="flex items-baseline justify-between gap-2">
@@ -61,7 +67,11 @@ export function CourseSidebar({ modules, onNavigate }: CourseSidebarProps) {
                     <Lock className="h-3 w-3" aria-hidden="true" />
                     Soon
                   </span>
-                ) : null}
+                ) : (
+                  <span className="shrink-0 font-mono text-[11px] text-ink-soft">
+                    {completedInModule}/{mod.lessons.length}
+                  </span>
+                )}
               </div>
 
               {hasLessons ? (
@@ -69,6 +79,10 @@ export function CourseSidebar({ modules, onNavigate }: CourseSidebarProps) {
                   {mod.lessons.map((lesson) => {
                     const href = `/learn/${mod.id}/${lesson.id}`;
                     const isActive = pathname === href;
+                    const status =
+                      progress.lessons[lesson.id]?.status ?? "not_started";
+                    const isCompleted = status === "completed";
+
                     return (
                       <li key={lesson.id}>
                         <Link
@@ -82,12 +96,25 @@ export function CourseSidebar({ modules, onNavigate }: CourseSidebarProps) {
                           }`}
                         >
                           <span className="flex items-center gap-2">
-                            <CheckCircle2
-                              className={`h-3.5 w-3.5 shrink-0 ${
-                                isActive ? "text-chalk-yellow" : "text-teal/70"
-                              }`}
-                              aria-hidden="true"
-                            />
+                            {isCompleted ? (
+                              <CheckCircle2
+                                className={`h-3.5 w-3.5 shrink-0 ${
+                                  isActive ? "text-chalk-yellow" : "text-teal"
+                                }`}
+                                aria-label="Completed"
+                              />
+                            ) : (
+                              <Circle
+                                className={`h-3.5 w-3.5 shrink-0 ${
+                                  isActive
+                                    ? "text-chalk-yellow"
+                                    : status === "in_progress"
+                                      ? "text-orange"
+                                      : "text-ink-soft/50"
+                                }`}
+                                aria-hidden="true"
+                              />
+                            )}
                             <span>{lesson.title}</span>
                           </span>
                           <span

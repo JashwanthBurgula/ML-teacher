@@ -7,13 +7,14 @@ import {
   HelpCircle,
   Lightbulb,
 } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { TestRunner } from "@/components/code/TestRunner";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
+import { useProgress } from "@/components/progress/ProgressProvider";
 import { QuizRunner } from "@/components/quiz/QuizRunner";
 import { ClassroomStage } from "@/components/teacher/ClassroomStage";
 import type { MrBState } from "@/components/teacher/MrB";
-import type { QuizEvaluation } from "@/lib/quiz";
+import type { QuizAnswersMap, QuizEvaluation } from "@/lib/quiz";
 import type { Lesson } from "@/lib/schema";
 import { KeyTermsChips } from "./KeyTermsChips";
 
@@ -22,21 +23,38 @@ interface LessonInteractiveProps {
 }
 
 export function LessonInteractive({ lesson }: LessonInteractiveProps) {
+  const { progress, visitLesson, submitQuiz, submitExercise, completeLesson } =
+    useProgress();
   const [teacherMood, setTeacherMood] = useState<MrBState | null>(null);
-  const [quizPassed, setQuizPassed] = useState(false);
-  const [exercisePassed, setExercisePassed] = useState(false);
+  const visitedLessonRef = useRef<string | null>(null);
 
-  const handleQuizComplete = (evaluation: QuizEvaluation) => {
-    if (evaluation.passed) {
-      setQuizPassed(true);
-      setTeacherMood("celebrating");
-    } else {
-      setTeacherMood("encouraging");
+  useEffect(() => {
+    if (visitedLessonRef.current !== lesson.id) {
+      visitedLessonRef.current = lesson.id;
+      visitLesson(lesson.id);
     }
+  }, [lesson.id, visitLesson]);
+
+  const record = progress.lessons[lesson.id];
+  const quizPassed = Boolean(record?.quizPassed);
+  const exercisePassed = Boolean(record?.exercisePassed);
+  const isCompleted = record?.status === "completed";
+
+  const handleQuizComplete = (
+    evaluation: QuizEvaluation,
+    answers: QuizAnswersMap
+  ) => {
+    submitQuiz(lesson.id, evaluation.scorePercent, evaluation.passed, answers);
+    setTeacherMood(evaluation.passed ? "celebrating" : "encouraging");
   };
 
-  const handleExercisePass = () => {
-    setExercisePassed(true);
+  const handleExercisePass = (code: string) => {
+    submitExercise(lesson.id, code);
+    setTeacherMood("celebrating");
+  };
+
+  const handleMarkComplete = () => {
+    completeLesson(lesson.id);
     setTeacherMood("celebrating");
   };
 
@@ -121,7 +139,7 @@ export function LessonInteractive({ lesson }: LessonInteractiveProps) {
             {quizPassed ? (
               <span className="inline-flex items-center gap-1 rounded-full bg-teal/15 px-3 py-0.5 text-xs font-semibold text-teal">
                 <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-                Passed
+                Passed ({record?.quizScore}%)
               </span>
             ) : null}
           </div>
@@ -162,7 +180,7 @@ export function LessonInteractive({ lesson }: LessonInteractiveProps) {
         </section>
       </ScrollReveal>
 
-      {/* 7. Summary */}
+      {/* 7. Summary & Mark complete */}
       <ScrollReveal delay={0.04}>
         <section
           aria-labelledby="section-summary"
@@ -186,6 +204,27 @@ export function LessonInteractive({ lesson }: LessonInteractiveProps) {
                 </li>
               ))}
             </ul>
+
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
+              <span className="text-sm text-ink-soft">
+                {isCompleted
+                  ? "Lesson completed! Next lesson is ready."
+                  : "Finish the summary to earn +25 XP and unlock your progress."}
+              </span>
+              <button
+                type="button"
+                onClick={handleMarkComplete}
+                disabled={isCompleted}
+                className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-bold transition-transform ${
+                  isCompleted
+                    ? "bg-teal/15 text-teal cursor-default"
+                    : "bg-teal text-[var(--accent-teal-contrast)] hover:-translate-y-0.5"
+                }`}
+              >
+                <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+                {isCompleted ? "Completed" : "Mark complete (+25 XP)"}
+              </button>
+            </div>
           </div>
         </section>
       </ScrollReveal>

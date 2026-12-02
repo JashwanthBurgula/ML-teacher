@@ -1,8 +1,9 @@
 "use client";
 
-import { GraduationCap, Menu, X } from "lucide-react";
+import { Flame, GraduationCap, Menu, Sparkles, X } from "lucide-react";
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
+import { useProgress } from "@/components/progress/ProgressProvider";
 import { CourseSidebar, type SidebarModuleItem } from "./CourseSidebar";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -18,6 +19,15 @@ export function ClassroomShell({
   children,
 }: ClassroomShellProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { progress } = useProgress();
+
+  const completedCount = modules
+    .flatMap((m) => m.lessons)
+    .filter((l) => progress.lessons[l.id]?.status === "completed").length;
+  const overallPercent =
+    totalAvailableLessons > 0
+      ? Math.round((completedCount / totalAvailableLessons) * 100)
+      : 0;
 
   return (
     <div className="min-h-screen flex flex-col bg-page text-ink">
@@ -64,14 +74,24 @@ export function ClassroomShell({
             </Link>
           </div>
 
-          <div className="flex items-center gap-3">
-            <div
-              className="hidden sm:flex items-center gap-2 rounded-full border border-line bg-muted px-3 py-1 text-xs font-medium text-ink-soft"
-              aria-label="Course availability"
+          <div className="flex items-center gap-2 sm:gap-3">
+            <Link
+              href="/dashboard"
+              className="hidden sm:flex items-center gap-3 rounded-full border border-line bg-muted px-3 py-1 text-xs font-medium text-ink transition-colors hover:border-teal"
+              aria-label="Learner XP, streak, and overall progress"
             >
-              <span className="h-2 w-2 rounded-full bg-teal" aria-hidden="true" />
-              <span>{totalAvailableLessons} lessons ready</span>
-            </div>
+              <span className="inline-flex items-center gap-1 text-teal font-semibold">
+                <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                {progress.xp} XP
+              </span>
+              <span className="inline-flex items-center gap-1 text-orange font-semibold">
+                <Flame className="h-3.5 w-3.5" aria-hidden="true" />
+                {progress.streak}d
+              </span>
+              <span className="text-ink-soft font-mono">
+                {overallPercent}%
+              </span>
+            </Link>
 
             <Link
               href="/map"

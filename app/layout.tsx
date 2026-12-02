@@ -7,6 +7,7 @@ import "@fontsource/caveat/600.css";
 import "@fontsource/fraunces/600.css";
 import { ClassroomShell } from "@/components/layout/ClassroomShell";
 import type { SidebarModuleItem } from "@/components/layout/CourseSidebar";
+import { ProgressProvider } from "@/components/progress/ProgressProvider";
 import { loadAllModulesWithLessons } from "@/lib/content";
 import "./globals.css";
 
@@ -56,12 +57,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body className="antialiased">
-        <ClassroomShell
-          modules={sidebarModules}
-          totalAvailableLessons={totalAvailableLessons}
-        >
-          {children}
-        </ClassroomShell>
+        <ProgressProvider>
+          <ClassroomShell
+            modules={sidebarModules}
+            totalAvailableLessons={totalAvailableLessons}
+          >
+            {children}
+          </ClassroomShell>
+        </ProgressProvider>
       </body>
     </html>
   );

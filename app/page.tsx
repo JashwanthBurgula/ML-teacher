@@ -1,6 +1,10 @@
-import { ArrowRight, BookOpen, Clock, Code2, Sparkles } from "lucide-react";
+import { ArrowRight, BookOpen, Code2, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
+import {
+  ContinueCard,
+  type LessonSummaryCard,
+} from "@/components/progress/ContinueCard";
 import { MrB } from "@/components/teacher/MrB";
 import { getAllLessons, loadAllModulesWithLessons } from "@/lib/content";
 
@@ -8,6 +12,14 @@ export default function HomePage() {
   const modules = loadAllModulesWithLessons();
   const lessons = getAllLessons();
   const firstLesson = lessons[0];
+  const moduleTitles = new Map(modules.map((m) => [m.id, m.title]));
+  const lessonSummaries: LessonSummaryCard[] = lessons.map((l) => ({
+    id: l.id,
+    module: l.module,
+    moduleTitle: moduleTitles.get(l.module) ?? l.module,
+    title: l.title,
+    estimatedMinutes: l.estimatedMinutes,
+  }));
 
   return (
     <div className="mx-auto flex w-full max-w-[760px] flex-col gap-10 pb-12">
@@ -59,39 +71,9 @@ export default function HomePage() {
       </section>
 
       {/* Continue where you left off */}
-      {firstLesson ? (
-        <ScrollReveal>
-          <section aria-labelledby="continue-heading" className="flex flex-col gap-3">
-            <h2
-              id="continue-heading"
-              className="font-heading text-xl font-bold text-ink"
-            >
-              Continue where you left off
-            </h2>
-            <Link
-              href={`/learn/${firstLesson.module}/${firstLesson.id}`}
-              className="classroom-card-hover group flex flex-wrap items-center justify-between gap-4 rounded-xl border border-line bg-surface p-5"
-            >
-              <div className="flex flex-col gap-1">
-                <span className="text-xs font-semibold text-teal">
-                  Up Next • Foundations
-                </span>
-                <span className="font-heading text-lg font-bold text-ink group-hover:text-teal">
-                  {firstLesson.title}
-                </span>
-                <span className="flex items-center gap-1.5 text-sm text-ink-soft">
-                  <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-                  {firstLesson.estimatedMinutes} min • Includes quiz &amp; Python exercise
-                </span>
-              </div>
-              <span className="inline-flex items-center gap-1.5 rounded-lg bg-teal px-4 py-2 text-sm font-semibold text-[var(--accent-teal-contrast)]">
-                Open lesson
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </span>
-            </Link>
-          </section>
-        </ScrollReveal>
-      ) : null}
+      <ScrollReveal>
+        <ContinueCard lessons={lessonSummaries} />
+      </ScrollReveal>
 
       {/* How each lesson works */}
       <ScrollReveal delay={0.05}>
